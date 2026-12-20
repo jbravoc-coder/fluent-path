@@ -2,9 +2,6 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Nav from './components/Nav'
 import Toast from './components/Toast'
 import Home from './screens/Home'
-import Store from './screens/Store'
-import Library from './screens/Library'
-import Feed from './screens/Feed'
 import Profile from './screens/Profile'
 import Login from './screens/Login'
 import AppHost from './screens/AppHost'
@@ -17,7 +14,7 @@ export default function App() {
   const { pathname } = useLocation()
   const startupApp = useLibrary((s) => s.startupApp)
   const startup = startupApp && appById(startupApp) ? startupApp : null
-  const chrome = ['/', '/home', '/store', '/library', '/feed', '/profile'].includes(pathname)
+  const chrome = ['/', '/home', '/profile'].includes(pathname)
 
   return (
     <div className="app-frame">
@@ -25,9 +22,9 @@ export default function App() {
         <Route path="/" element={startup ? <Navigate to={`/app/${startup}`} replace /> : <Home />} />
         <Route path="/home" element={<Home />} />
         <Route path="/auth/callback" element={<AuthCallback />} />
-        <Route path="/store" element={<Store />} />
-        <Route path="/library" element={<Library />} />
-        <Route path="/feed" element={<Feed />} />
+        <Route path="/store" element={<Navigate to="/home" replace />} />
+        <Route path="/library" element={<Navigate to="/home" replace />} />
+        <Route path="/feed" element={<Navigate to="/home" replace />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/login" element={<Login />} />
         <Route path="/app/:id" element={<AppHost />} />

@@ -1,6 +1,6 @@
 # FluentPath
 
-FluentPath is an independent web application for practicing English. It includes Speed Reader, Dictation, a shared practice timer, practice tasks, and a translator, along with a library and profile with backup and restore. Speed Reader is implemented in React and runs without an iframe. The app can be installed as a progressive web app.
+FluentPath is an independent web application for practicing English. It includes Speed Reader, Dictation, a shared practice timer, practice tasks, and a translator, along with a reading library and settings with backup and restore. Speed Reader is implemented in React and runs without an iframe. The app can be installed as a progressive web app.
 
 ## Getting started
 
@@ -26,14 +26,14 @@ npm run preview   # Preview the production build
 - **Practice Timer:** connect a focus session to a task, run short and long breaks, adjust lengths and the long-break interval, and see completed sessions and daily practice minutes. A floating control remains available across activities. Optional sound and browser notifications alert you while the app is open; the timer resumes from its saved deadline when reopened.
 - **Practice Tasks:** create, edit, complete, and delete personal English-learning goals stored on this device. Estimate focus sessions and see how many were completed for each task.
 - **English Translator:** translate short Spanish passages into English using MyMemory. Requests are limited to 500 UTF-8 bytes.
-- **Library and profile:** manage content, preferences, and backups. Account sign-in is optional.
+- **Reading library and settings:** manage readings, preferences, and backups. Account sign-in is optional.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
   Browser[Browser / PWA] --> Router[React Router]
-  Router --> Screens[Home, library, profile]
+  Router --> Screens[Home and settings]
   Router --> Host[Application host]
   Host --> Registry[React application registry]
   Registry --> Reader[Speed Reader]
@@ -71,7 +71,7 @@ flowchart LR
 fluent-path/
 ├── src/                                # React application
 │   ├── App.tsx                         # Routes and startup selection
-│   ├── screens/                        # Home, catalog, library, profile, and host
+│   ├── screens/                        # Home, settings, sign-in, and activity host
 │   ├── components/                     # Shared navigation and interface components
 │   ├── state/                          # Session and library state
 │   ├── data/                           # Application catalog and categories

@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Image as ImageIcon, Moon, Plus, ShoppingBag, Sun, Upload, User, X } from 'lucide-react'
-import { appById } from '../data/catalog'
-import { useLibrary } from '../state/library'
+import { Image as ImageIcon, Moon, Sun, Upload, User, X } from 'lucide-react'
+import { catalog } from '../data/catalog'
 import { useSession } from '../state/auth'
 import AppIcon from '../components/AppIcon'
 import Brand from '../components/Brand'
@@ -32,7 +31,6 @@ function loadWallpaper(): Wallpaper {
 
 export default function Home() {
   const navigate = useNavigate()
-  const installed = useLibrary((s) => s.installed)
   const { user, guest, signedIn } = useSession()
   const [wallpaper, setWallpaper] = useState<Wallpaper>(loadWallpaper)
   const [sheet, setSheet] = useState(false)
@@ -48,8 +46,6 @@ export default function Home() {
     try { localStorage.setItem(LS, JSON.stringify(wallpaper)) } catch {}
   }, [wallpaper])
 
-  const apps = installed.map(appById).filter((a) => a !== undefined)
-  const free = apps.filter((a) => a.access === 'guest').length
   const hour = now.getHours()
   const night = hour < 6 || hour >= 19
   const greeting = hour < 6 ? 'Good evening' : hour < 13 ? 'Good morning' : hour < 20 ? 'Good afternoon' : 'Good evening'
@@ -114,10 +110,7 @@ export default function Home() {
             {night ? <Moon size={18} strokeWidth={1.9} /> : <Sun size={18} strokeWidth={1.9} />}
           </span>
         </h1>
-        <p>
-          {apps.length} {apps.length === 1 ? 'app' : 'apps'} on your home screen
-          {free > 0 ? ` · ${free} ${free === 1 ? 'free' : 'free'}` : ''}
-        </p>
+        <p>Choose an activity to practice English.</p>
         {!signedIn && (
           <p className="os-session">
             {guest ? 'Guest' : 'Signed out'} · <Link to="/login">{guest ? 'Create account' : 'Sign in'}</Link>
@@ -126,7 +119,7 @@ export default function Home() {
       </section>
 
       <div className="os-grid">
-        {apps.map((app) => (
+        {catalog.map((app) => (
           <button
             key={app.id}
             className="os-tile"
@@ -140,19 +133,6 @@ export default function Home() {
           </button>
         ))}
 
-        <Link to="/store" className="os-tile">
-          <span className="os-icon os-icon--store" aria-hidden="true">
-            <ShoppingBag size={28} strokeWidth={1.7} />
-          </span>
-          <span className="os-label">Store</span>
-        </Link>
-
-        <Link to="/store" className="os-tile">
-          <span className="os-icon os-icon--dashed" aria-hidden="true">
-            <Plus size={26} strokeWidth={1.7} />
-          </span>
-          <span className="os-label">Add</span>
-        </Link>
       </div>
 
       {sheet && (

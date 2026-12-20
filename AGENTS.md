@@ -1,6 +1,6 @@
 # Contributor guidance
 
-This repository contains the independent English-learning application. It has its own entry point, catalog, settings, dependencies, and storage. Do not introduce dependencies on a neighboring checkout.
+This repository contains the independent English-learning application. It has its own entry point, activity catalog, settings, dependencies, and storage. Home provides direct access to learning activities; legacy store, feed, and app-library URLs redirect to Home. Do not introduce dependencies on a neighboring checkout.
 
 ## Before making changes
 

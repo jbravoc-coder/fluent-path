@@ -1,12 +1,9 @@
 import { NavLink } from 'react-router-dom'
-import { House, Library as LibraryIcon, ShoppingBag, Smartphone, User } from 'lucide-react'
+import { House, Settings } from 'lucide-react'
 
 const tabs = [
   { to: '/home', en: 'Home', Icon: House, end: true },
-  { to: '/store', en: 'Store', Icon: ShoppingBag },
-  { to: '/library', en: 'Library', Icon: LibraryIcon },
-  { to: '/feed', en: 'Feed', Icon: Smartphone },
-  { to: '/profile', en: 'Profile', Icon: User },
+  { to: '/profile', en: 'Settings', Icon: Settings },
 ]
 
 export default function Nav() {

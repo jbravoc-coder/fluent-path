@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { User } from 'lucide-react'
-import { catalog, installedApps } from '../data/catalog'
+import { catalog } from '../data/catalog'
 import { useAuth, useSession } from '../state/auth'
 import { useLibrary } from '../state/library'
 import Brand from '../components/Brand'
@@ -10,8 +10,6 @@ export default function Profile() {
   const navigate = useNavigate()
   const { user, guest, signedIn } = useSession()
   const signOut = useAuth((s) => s.signOut)
-  const installed = useLibrary((s) => s.installed)
-  const reset = useLibrary((s) => s.reset)
   const startupApp = useLibrary((s) => s.startupApp)
   const setStartupApp = useLibrary((s) => s.setStartupApp)
 
@@ -27,7 +25,7 @@ export default function Profile() {
       </header>
 
       <div style={{ padding: '0 0 16px' }}>
-        <h1 style={{ fontSize: 30 }}>{'Your account'}</h1>
+        <h1 style={{ fontSize: 30 }}>{'Settings'}</h1>
       </div>
 
       <div className="card card--gradient" style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
@@ -40,32 +38,6 @@ export default function Profile() {
         </div>
         {signedIn && <span className="pill pill--account">{user!.plan === 'pro' ? 'Pro' : 'Free'}</span>}
         {guest && <span className="pill pill--guest">{'Guest'}</span>}
-      </div>
-
-      <div className="card" style={{ marginTop: 14 }}>
-        <ul className="rows">
-          <li className="row">
-            <div>
-              <div className="row-label">{'Apps on your home'}</div>
-              <div className="row-sub">{`${catalog.length} in the catalog`}</div>
-            </div>
-            <span className="row-value">{installedApps(installed).length}</span>
-          </li>
-          <li className="row">
-            <div>
-              <div className="row-label">{'Apps requiring an account'}</div>
-              <div className="row-sub">{'require signing in'}</div>
-            </div>
-            <span className="row-value">{catalog.filter((a) => a.access === 'account').length}</span>
-          </li>
-          <li className="row">
-            <div>
-              <div className="row-label">{'Free apps'}</div>
-              <div className="row-sub">{'no registration'}</div>
-            </div>
-            <span className="row-value">{catalog.filter((a) => a.access === 'guest').length}</span>
-          </li>
-        </ul>
       </div>
 
       <div className="card" style={{ marginTop: 14 }}>
@@ -112,21 +84,13 @@ export default function Profile() {
           >
             Update app
           </button>
-          <button
-            className="btn btn--danger"
-            onClick={() => {
-              if (confirm('Reset your library to the preinstalled apps?')) reset()
-            }}
-          >
-            Reset library
-          </button>
         </div>
       </div>
 
       <div className="card" style={{ marginTop: 14 }}>
         <h3 style={{ fontSize: 15, marginBottom: 8 }}>{'How FluentPath works'}</h3>
         <p className="note">
-          {'Install apps from the store to add them to your home. Discover apps by swiping through the vertical feed. Apps are independent modules. Your local data stays on this device.'}
+          {'Choose an activity on Home to practice English. Your local data stays on this device; use backup to keep a copy.'}
         </p>
       </div>
 

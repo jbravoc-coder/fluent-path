@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useState, type CSSProperties } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, Bookmark, BookmarkCheck, House, Lock, Share2 } from 'lucide-react'
+import { ArrowLeft, House, Lock, Share2 } from 'lucide-react'
 import { appById } from '../data/catalog'
 import { useSession } from '../state/auth'
 import AppIcon from '../components/AppIcon'
@@ -20,9 +20,6 @@ export default function AppHost() {
   const [sheet, setSheet] = useState<{ url: string; title: string } | null>(null)
   const startupApp = useLibrary((s) => s.startupApp)
   const setStartupApp = useLibrary((s) => s.setStartupApp)
-  const installed = useLibrary((s) => s.installed)
-  const install = useLibrary((s) => s.install)
-  const uninstall = useLibrary((s) => s.uninstall)
   const showToast = useToast((s) => s.show)
   const markOpened = useLibrary((s) => s.markOpened)
   const [theme, setTheme] = useState<MiniTheme | null>(null)
@@ -53,7 +50,7 @@ export default function AppHost() {
         </div>
         <div className="gate">
           <p>This app is not in the catalog.</p>
-          <Link className="btn btn--primary" to="/store">Go to store</Link>
+          <Link className="btn btn--primary" to="/home">Back to learning</Link>
         </div>
       </div>
     )
@@ -89,19 +86,6 @@ export default function AppHost() {
         </button>
         <button
           className="icon-btn"
-          aria-label={installed.includes(app.id) ? `Remove ${app.name} from home` : `Install ${app.name}`}
-          onClick={() => {
-            const on = installed.includes(app.id)
-            if (on) { uninstall(app.id); showToast(`${app.name} removed from your home screen`, 'info') }
-            else { install(app.id); showToast(`${app.name} added to your home screen`) }
-          }}
-        >
-          {installed.includes(app.id)
-            ? <BookmarkCheck size={17} strokeWidth={1.8} />
-            : <Bookmark size={17} strokeWidth={1.8} />}
-        </button>
-        <button
-          className="icon-btn"
           aria-label={`Share ${app.name}`}
           onClick={async () => {
             const url = appUrl(app.id)
@@ -128,7 +112,7 @@ export default function AppHost() {
               <Link className="btn btn--primary" to={`/login?next=/app/${app.id}`}>
                 Sign in
               </Link>
-              <Link className="btn" to="/store">View free apps</Link>
+              <Link className="btn" to="/home">View activities</Link>
             </div>
           </div>
         ) : app.kind === 'react' ? (
