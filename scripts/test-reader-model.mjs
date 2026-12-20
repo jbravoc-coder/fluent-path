@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict'
+import { build } from 'esbuild'
+const bundle = await build({ entryPoints: ['src/miniapps/speed-reader/reader-model.ts'], bundle: true, write: false, platform: 'node', format: 'esm' })
+const model = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`)
+assert.deepEqual(model.tokenize('  first\n\nsec**ond**! '), ['first', 'sec**ond**!'])
+assert.equal(model.plainPassage('a **b**\n\nc'), 'a b\n\nc')
+assert.equal(model.sameSpokenText('a **b**', 'a b'), true)
+assert.equal(model.groupInterval(['Hello,', 'world!'], 0, 1, 100, .5), 705)
+assert.equal(model.groupInterval(['Hello,', 'world!'], 1, 1, 100, .5), 840)
+const saved = new Map([['englishLabReaderSettings', JSON.stringify({ dark: true, speed: '180', custom: 'keep' })]])
+globalThis.localStorage = { getItem: key => saved.get(key) ?? null, setItem: (key, value) => saved.set(key, value) }
+const settings = model.loadSettings()
+assert.equal(settings.theme, 'forest')
+assert.equal(settings.speed, '180')
+assert.equal(settings.custom, 'keep')
+const next = model.settingsForReading(settings, { speed: '200', theme: 'snow', readingFont: 'mono' })
+assert.equal(next.speed, '200')
+assert.equal(next.theme, 'forest')
+assert.equal(next.readingFont, 'serif')
+model.saveSettings(next)
+assert.equal(JSON.parse(saved.get(model.SETTINGS_KEY)).custom, 'keep')
+console.log('Speed Reader: ajustes anteriores, texto y temporización verificados.')
