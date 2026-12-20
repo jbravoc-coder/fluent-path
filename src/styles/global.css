@@ -293,7 +293,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   position: absolute; inset: 0; pointer-events: none;
   background: rgba(11, 25, 44, 0.82);
 }
-.os > *:not(.os-scrim) { position: relative; }
+.os > *:not(.os-scrim):not(.sheet-overlay) { position: relative; }
+.os > .sheet-overlay { place-items: center; z-index: 100; }
 .os-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .os-clock { text-align: center; line-height: 1.1; }
 .os-clock b { display: block; font-family: var(--font-brand); font-size: 21px; letter-spacing: -0.02em; }

@@ -36,6 +36,24 @@ export default function Home() {
   const [sheet, setSheet] = useState(false)
   const [now, setNow] = useState(new Date())
   const fileRef = useRef<HTMLInputElement>(null)
+  const modalRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!sheet) return
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    closeRef.current?.focus()
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); setSheet(false); return }
+      if (event.key !== 'Tab' || !modalRef.current) return
+      const controls = Array.from(modalRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]):not([hidden])'))
+      if (!controls.length) return
+      if (event.shiftKey && document.activeElement === controls[0]) { event.preventDefault(); controls[controls.length - 1].focus() }
+      else if (!event.shiftKey && document.activeElement === controls[controls.length - 1]) { event.preventDefault(); controls[0].focus() }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => { document.removeEventListener('keydown', onKeyDown); previous?.focus() }
+  }, [sheet])
 
   useEffect(() => {
     const t = window.setInterval(() => setNow(new Date()), 30000)
@@ -129,13 +147,13 @@ export default function Home() {
 
       {sheet && (
         <div className="sheet-overlay" role="dialog" aria-modal="true" aria-label="Choose background" onClick={() => setSheet(false)}>
-          <div className="wall-modal" onClick={(e) => e.stopPropagation()}>
+          <div ref={modalRef} className="wall-modal" onClick={(e) => e.stopPropagation()}>
             <div className="share-head">
               <div>
                 <p className="share-eyebrow">Customize</p>
                 <h3>Background</h3>
               </div>
-              <button className="icon-btn" onClick={() => setSheet(false)} aria-label="Close">
+              <button ref={closeRef} className="icon-btn" onClick={() => setSheet(false)} aria-label="Close">
                 <X size={17} />
               </button>
             </div>
