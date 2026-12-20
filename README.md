@@ -66,22 +66,20 @@ fluent-path/
 │   ├── components/                     # Shared navigation and interface components
 │   ├── state/                          # Session and library state
 │   ├── data/                           # Application catalog and categories
-│   ├── features/backup/                # Profile backup validation and restore
+│   ├── features/backup/                # Backup, restore, and legacy validation
 │   └── miniapps/
 │       ├── registry.tsx                # React application registry
 │       ├── dictation/                  # Listening and transcription exercise
-│       ├── speed-reader/               # Reader interface and services
-│       │   ├── SpeedReader.tsx          # Reader orchestration
-│       │   ├── ReadingLibrary.tsx      # Reading library and editor
-│       │   ├── AudioPanel.tsx          # Audio controls
-│       │   ├── ReadAloud.tsx           # Recording and feedback
-│       │   ├── database.ts             # IndexedDB access
-│       │   ├── reading-service.ts      # Reading and audio persistence
-│       │   ├── timings.ts              # Audio timing and synchronization
-│       │   ├── transfer.ts             # Reading ZIP import and export
-│       │   └── kokoro.worker.js        # Local speech generation worker
-│       ├── calculators/                # Legacy backup compatibility
-│       └── cartera/                    # Legacy backup compatibility
+│       └── speed-reader/               # Reader interface and services
+│           ├── SpeedReader.tsx          # Reader orchestration
+│           ├── ReadingLibrary.tsx      # Reading library and editor
+│           ├── AudioPanel.tsx          # Audio controls
+│           ├── ReadAloud.tsx           # Recording and feedback
+│           ├── database.ts             # IndexedDB access
+│           ├── reading-service.ts      # Reading and audio persistence
+│           ├── timings.ts              # Audio timing and synchronization
+│           ├── transfer.ts             # Reading ZIP import and export
+│           └── kokoro.worker.js        # Local speech generation worker
 ├── public/miniapps/speed-reader/
 │   ├── data/                           # Reading catalogs and credits
 │   ├── media/                          # Audio and covers

@@ -4,37 +4,10 @@ export type Installment = { date:string; amount:number }
 export type LoanPlan = { frequency:'daily'|'weekly'|'biweekly'|'monthly'; months:number|null; count:number; round:boolean; days:number[]; start:string }
 export type Credit = { id:string; customerId:string; title:string; type:'individual'|'account'|'loan'; status:'open'|'closed'|'cancelled'; opened:string; due:string; principal:number; interest:number; fees:{name:string; amount:number}[]; installments:Installment[]; plan?:LoanPlan; movements:Movement[] }
 export type Data = { customers:Customer[]; credits:Credit[]; business:string }
-export const emptyData:Data = { customers:[], credits:[], business:'Mi negocio' }
-export const uid=()=>crypto.randomUUID()
-export const today=()=>new Date().toLocaleDateString('en-CA')
-export const cents=(s:string|number)=>Math.round(Number(s)*100)
-export const money=(n:number)=>`C$${(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`
 export const chronological=(movements:Movement[])=>movements.map((movement,index)=>({movement,index})).sort((a,b)=>a.movement.date.localeCompare(b.movement.date)||a.index-b.index).map(x=>x.movement)
-export const balance=(c:Credit)=>c.movements.reduce((v,m)=>v+(m.voidReason?0:m.kind==='charge'?m.amount:-m.amount),0)
-export const customerBalance=(data:Data,id:string)=>data.credits.filter(c=>c.customerId===id&&c.status==='open').reduce((v,c)=>v+balance(c),0)
-export const typeName=(c:Credit)=>c.type==='individual'?'Crédito individual':c.type==='account'?'Cuenta corriente':c.installments.length?'Préstamo con cuotas':'Préstamo'
-export const statusName=(s:Credit['status'])=>({open:'Abierto',closed:'Cerrado',cancelled:'Cancelado'})[s]
-export const dateLabel=(s:string)=>s?new Date(s+'T12:00:00').toLocaleDateString('es-NI',{day:'numeric',month:'short',year:'numeric'}):'—'
-function dateAdd(date:string, days:number){const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return d.toLocaleDateString('en-CA')}
-function addMonth(date:string, n:number){const d=new Date(date+'T12:00:00');const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return d.toLocaleDateString('en-CA')}
-export function schedule(total:number,opened:string,frequency:string,count:number,round:boolean,days:number[],start:string):Installment[]{
- if(!Number.isInteger(count)||count<1||count>600) throw Error('Ingresa entre 1 y 600 cuotas.')
- if(frequency==='daily'&&!days.length) throw Error('Selecciona al menos un día de cobro.')
- let regular=round?Math.round(total/count/100)*100:Math.floor(total/count)
- if(regular<1 || total-regular*(count-1)<(round?100:1)) throw Error('El monto no permite crear estas cuotas con el redondeo seleccionado.')
- let next=start||dateAdd(opened,1)
- return Array.from({length:count},(_,i)=>{let date:string
-  if(frequency==='daily'){while(!days.includes(new Date(next+'T12:00:00').getDay())) next=dateAdd(next,1);date=next;next=dateAdd(next,1)}
-  else if(frequency==='monthly') date=addMonth(opened,i+1)
-  else date=dateAdd(opened,(frequency==='weekly'?7:14)*(i+1))
-  return {date,amount:i===count-1?total-regular*(count-1):regular}
- })
-}
-export function allocations(c:Credit){let paid=chronological(c.movements).filter(m=>m.kind==='payment'&&!m.voidReason).reduce((s,m)=>s+m.amount,0);return c.installments.map(i=>{const applied=Math.min(i.amount,paid);paid-=applied;return {...i,paid:applied,remaining:i.amount-applied}})}
-export function paymentBreakdown(c:Credit, movement:Movement){let preceding=0;const all=chronological(c.movements).filter(m=>m.kind==='payment'&&!m.voidReason);for(const m of all){if(m.id===movement.id)break;preceding+=m.amount}let remaining=movement.amount;return c.installments.map((i,index)=>{const already=Math.min(i.amount,preceding);preceding-=already;const applied=Math.min(i.amount-already,remaining);remaining-=applied;return {index, date:i.date, applied}}).filter(x=>x.applied>0)}
 
 /** Validate the complete backup before replacing the user's local data. */
-export function isCarteraData(value:unknown):value is Data {
+export function isLegacyAccountData(value:unknown):value is Data {
  if(!value||typeof value!=='object')return false
  const d=value as Record<string,unknown>
  if(typeof d.business!=='string'||!Array.isArray(d.customers)||!Array.isArray(d.credits))return false

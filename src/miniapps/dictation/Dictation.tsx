@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import sentences from './sentences.json'
-import '../calculators/calculators.css'
+import './dictation.css'
 type Attempt={date:string;level:string;target:string;answer:string;accuracy:number}
 type Engine={generate:(text:string,options:{voice:string;speed:number})=>Promise<{audio:Float32Array;sampling_rate?:number}>}
 const key='el-dictation-history'
