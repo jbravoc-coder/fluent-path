@@ -1,3 +1,4 @@
+import { useServiceKeys } from '../../features/services/store'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { alignAudio, generateKokoro } from './audio'
 import { generateGroqAudio } from './cloud'
@@ -7,7 +8,8 @@ import type { WordTiming } from './timings'
 export type AudioData = { blob: Blob; passage: string; duration: number; timings: WordTiming[] }
 type Props = { quickRequest: number; backgroundAligning: boolean; onCancelBackground: () => void; passage: string; settings: ReaderSettings; onSettings: (settings: ReaderSettings) => void; audio: AudioData | null; audioUrl: string | null; audioRef: RefObject<HTMLAudioElement | null>; onAudio: (audio: AudioData | null) => void; onSave: () => Promise<void>; onAligned: (audio: AudioData) => Promise<void>; status: string; onStatus: (status: string) => void }
 export function AudioPanel({ quickRequest, backgroundAligning, onCancelBackground, passage, settings, onSettings, audio, audioUrl, audioRef, onAudio, onSave, onAligned, status, onStatus }: Props) {
-  const [cloudKey, setCloudKey] = useState('')
+  const cloudKey = useServiceKeys(state => state.keys.groq)
+  const setCloudKey = (value: string) => useServiceKeys.getState().setKey('groq', value)
   const [alignmentStatus, setAlignmentStatus] = useState('')
   const [busy, setBusy] = useState(false)
   const [secondsPerWord, setSecondsPerWord] = useState<number | null>(null)

@@ -1,3 +1,4 @@
+import { useServiceKeys } from '../../features/services/store'
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { compare, type ReadAloudReport, type TranscribedWord } from './read-aloud-model'
 import { selectedService } from './ai'
@@ -39,7 +40,8 @@ async function samplesFromBlob(blob: Blob): Promise<Float32Array> {
 
 export function ReadAloud({ control, reader, passage, title, speed, provider, apiKey, onRecording, onMute }: Props) {
   const [prefs, setPrefs] = useState<Prefs>(preferences)
-  const [groqKey, setGroqKey] = useState('')
+  const groqKey = useServiceKeys(state => state.keys.groq)
+  const setGroqKey = (value: string) => useServiceKeys.getState().setKey('groq', value)
   const [opened, setOpened] = useState(false)
   const [recording, setRecording] = useState(false)
   const [view, setView] = useState<'setup' | 'result'>('setup')
@@ -116,7 +118,7 @@ export function ReadAloud({ control, reader, passage, title, speed, provider, ap
   const getFeedback = async () => {
     if (!report) return
     let service = selectedService(provider), key = apiKey.trim()
-    if (!key && groqKey.trim()) { service = selectedService('groq'); key = groqKey.trim() }
+    if (!key && provider === 'groq' && groqKey.trim()) { service = selectedService('groq'); key = groqKey.trim() }
     if (!key) { setFeedbackStatus('Add an AI key (DeepSeek or Groq) in AI settings first.'); return }
     const read = analysisPassage.slice(report.orig[report.firstO].start, report.orig[report.lastO].end).slice(0, 6000)
     const system = `You are a friendly English pronunciation and reading-fluency coach for an English learner. You receive the passage read, what automatic speech recognition heard, and measurements. Recognition can correct accents, so correct words are not proof of perfect pronunciation. Explain likely problems without inventing them. Write all text in ${prefs.lang || 'English'}, keeping English words and examples in English. Return only JSON: {"summary":"2-3 sentences","strengths":["..."],"issues":[{"word":"expected word","heard":"what was heard","tip":"short practical tip"}],"fluency":"comment on pace and pauses","practice":["3-5 short English sentences"]}.`

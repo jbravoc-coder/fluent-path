@@ -14,7 +14,7 @@ export async function transcribeGroq(blob: Blob, key: string, signal: AbortSigna
 }
 
 export async function generateGroqAudio(passage: string, key: string, signal: AbortSignal): Promise<Blob> {
-  if (!key.trim()) throw new Error('Pega tu API key de Groq.')
+  if (!key.trim()) throw new Error('Enter your Groq API key.')
   const text = plainPassage(passage).replace(/\[[^\]]*\]/g, ' ').replace(/[_*#`~^|<>\\/{}\[\]]/g, ' ').replace(/[^\p{L}\p{N}.,!?;:'"\-\s]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 4000)
   if (!text) throw new Error('There is no text to read.')
   const response = await fetch('https://api.groq.com/openai/v1/audio/speech', { method: 'POST', headers: { Authorization: `Bearer ${key.trim()}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'playai-tts', voice: 'Fritz-PlayAI', input: text, response_format: 'mp3' }), signal })

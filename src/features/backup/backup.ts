@@ -1,6 +1,7 @@
 import { openReaderDatabase } from '../../miniapps/speed-reader/database'
 import { usePomodoro } from '../../miniapps/pomodoro/store'
 import { useTasks } from '../../miniapps/tasks/store'
+import { useServices, SERVICES_KEY } from '../services/store'
 import { preserveOtherLibraryEntries, projectBackup } from './projection'
 import { setRestoring } from './restore-lock'
 
@@ -9,7 +10,7 @@ const localKeys = new Set([
   'mini.locale', 'mini.library', 'mini.wallpaper', 'el-dictation-history',
   'englishLabReaderSettings', 'englishLabSpeedReaderReadings',
   'englishLabReadAloudPrefs', 'englishLabReadAloudHistory',
-  'fluentpath.pomodoro.v1', 'fluentpath.tasks.v1',
+  'fluentpath.pomodoro.v1', 'fluentpath.tasks.v1', SERVICES_KEY,
 ])
 type ReaderRecord = Record<string, unknown>
 export type Backup = {
@@ -89,6 +90,10 @@ export function parseBackup(text: string): Backup {
     } else {
       let decoded: unknown
       try { decoded = JSON.parse(item) } catch { throw Error(`The data for ${key} is invalid.`) }
+      if (key === SERVICES_KEY) {
+        const data = (decoded as { state?: unknown })?.state
+        if (!data || typeof data !== 'object' || Array.isArray(data) || Object.keys(data).some(name => !['dictionaryEnabled', 'translationEnabled'].includes(name)) || typeof (data as Record<string, unknown>).dictionaryEnabled !== 'boolean' || typeof (data as Record<string, unknown>).translationEnabled !== 'boolean') throw Error(`The data for ${key} is invalid.`)
+      }
       if (key === 'fluentpath.tasks.v1' || key === 'fluentpath.pomodoro.v1') {
         if (!decoded || typeof decoded !== 'object' || Array.isArray(decoded)) throw Error(`The data for ${key} is invalid.`)
         const state = (decoded as { state?: unknown }).state
@@ -143,10 +148,10 @@ export async function restoreBackup(backup: Backup) {
         })
       } finally { db.close() }
     }
-    await Promise.all([usePomodoro.persist.rehydrate(), useTasks.persist.rehydrate()])
+    await Promise.all([usePomodoro.persist.rehydrate(), useTasks.persist.rehydrate(), useServices.persist.rehydrate()])
   } catch (error) {
     for (const [key, value] of previous) value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value)
-    await Promise.all([usePomodoro.persist.rehydrate(), useTasks.persist.rehydrate()])
+    await Promise.all([usePomodoro.persist.rehydrate(), useTasks.persist.rehydrate(), useServices.persist.rehydrate()])
     throw error
   } finally { setRestoring(false) }
 }

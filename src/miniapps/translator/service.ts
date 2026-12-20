@@ -1,4 +1,7 @@
+import { useServices } from '../../features/services/store'
+
 export async function translateToEnglish(text: string, signal?: AbortSignal): Promise<string> {
+  if (!useServices.getState().translationEnabled) throw new Error('Translation is disabled in Services & Integrations.')
   const value = text.trim()
   if (!value) throw new Error('Enter text to translate.')
   if (new TextEncoder().encode(value).length > 500) throw new Error('Use at most 500 UTF-8 bytes per translation.')

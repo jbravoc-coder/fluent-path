@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { User } from 'lucide-react'
 import { catalog } from '../data/catalog'
 import { useAuth, useSession } from '../state/auth'
@@ -75,6 +75,8 @@ export default function Profile() {
         <label className="appearance-field">Text size <span><input type="range" min="28" max="88" step="2" value={readerSettings.font} onChange={event => updateAppearance({ font: event.target.value })} /><output>{readerSettings.font} px</output></span></label>
         {appearanceError && <p role="alert" className="appearance-error">{appearanceError}</p>}
       </section>
+
+      <section className="card settings-services"><h2>Services &amp; Integrations</h2><p className="note">Manage AI providers, external lookups, and speech services.</p><Link className="btn" to="/settings/services">Manage services</Link></section>
 
       <BackupPanel onRestored={refreshReaderSettings} />
 

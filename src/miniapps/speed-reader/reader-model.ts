@@ -35,8 +35,8 @@ export function loadSettings(): ReaderSettings {
 }
 export function saveSettings(settings: ReaderSettings): void { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)) }
 
-/** Update only reader appearance while preserving old and unknown settings. */
-export function saveReaderAppearance(patch: Partial<Pick<ReaderSettings, 'theme' | 'dark' | 'readingFont' | 'font'>>): ReaderSettings {
+/** Update reader appearance or provider while preserving old and unknown settings. */
+export function saveReaderAppearance(patch: Partial<Pick<ReaderSettings, 'theme' | 'dark' | 'readingFont' | 'font' | 'aiProvider'>>): ReaderSettings {
   const raw = localStorage.getItem(SETTINGS_KEY)
   const saved: unknown = raw === null ? {} : JSON.parse(raw)
   if (!saved || typeof saved !== 'object' || Array.isArray(saved)) throw new Error('Saved reader settings could not be read. Restore a backup before changing them.')
@@ -47,10 +47,10 @@ export function saveReaderAppearance(patch: Partial<Pick<ReaderSettings, 'theme'
 }
 
 
-/** Each reading can restore its own pace, but theme and font are global. */
+/** Each reading can restore its own pace, but appearance and AI provider are global. */
 export function settingsForReading(current: ReaderSettings, saved: unknown): ReaderSettings {
   if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return current
-  return { ...current, ...(saved as Partial<ReaderSettings>), theme: current.theme, dark: current.dark, readingFont: current.readingFont }
+  return { ...current, ...(saved as Partial<ReaderSettings>), theme: current.theme, dark: current.dark, readingFont: current.readingFont, aiProvider: current.aiProvider }
 }
 export function groupInterval(words: string[], index: number, size: number, speed: number, pause: number): number {
   const start = index * size, end = Math.min(start + size, words.length)

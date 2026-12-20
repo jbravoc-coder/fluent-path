@@ -29,6 +29,29 @@ npm run preview   # Preview the production build
 - **English Translator:** translate short Spanish passages into English using MyMemory. Requests are limited to 500 UTF-8 bytes.
 - **Reading library and settings:** manage readings, preferences, and backups. Account sign-in is optional.
 
+## Organization and integrations
+
+Home groups the core learning activities under **Practice** and the translator and task list under **Tools**. The practice timer remains available across activities. Settings contains appearance, account, backup and restore, and the **Services & Integrations** screen.
+
+Services & Integrations selects the existing reader AI provider and model, accepts provider keys for the current open app session, and controls Free Dictionary lookups and MyMemory translations. Both external lookups are enabled by default for existing users and can be disabled; disabling one stops its requests. The screen also describes speech, optional online reading sources, and account sign-in. Speech modes and reading sources remain selectable in their activities. The optional Cambridge link opens a separate website.
+
+AI keys are kept in memory only, shared by the reader's AI and relevant Groq speech features during the current page session, and cleared on reload or with **Clear session keys**. They are never written to browser storage or backups. AI, cloud speech, dictionary lookups, and translation send the relevant text, selected word, or recording to their providers only when those actions are used; provider availability, terms, privacy practices, and possible charges are outside the app's control. The provider status reports whether a key has been entered, not whether it has been validated.
+
+Service preferences are saved locally and included in backups. Older backups without these preferences remain compatible. Speed Reader settings, recordings, tasks, and timer data keep their existing storage formats.
+
+```mermaid
+flowchart TD
+  Home --> Practice[Practice: reader, dictation, sentence practice]
+  Home --> Tools[Tools: translator and tasks]
+  Timer[Shared practice timer] --> Practice
+  Timer --> Tools
+  Settings --> Services[Services and integrations]
+  Services --> AI[AI providers: session keys]
+  Services --> Dictionary[Dictionary lookup preference]
+  Services --> Translation[Translation preference]
+  Settings --> Backup[Backup and restore]
+```
+
 ## Visual system
 
 Fixed interface colors, typeface stacks, activity accents, and Home background presets are defined in `src/styles/tokens.css`. The shell maps palette values to roles such as `--surface`, `--ink`, and `--accent`; activity styles consume those tokens or their own named practice and timer roles. This retains the existing visual appearance while giving shared values one source of truth. Hex-named palette tokens preserve less common existing shades and can be given semantic names when their roles are consolidated.

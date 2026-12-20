@@ -96,7 +96,7 @@ export default function Home() {
           <button className="os-icon-btn" onClick={() => setSheet(true)} aria-label="Change background">
             <ImageIcon size={17} strokeWidth={1.8} aria-hidden="true" />
           </button>
-          <Link to="/profile" className="os-avatar" aria-label="Profile">
+          <Link to="/profile" className="os-avatar" aria-label="Settings">
             {initials ?? (signedIn ? 'M' : <User size={18} strokeWidth={1.8} />)}
           </Link>
         </div>
@@ -118,22 +118,14 @@ export default function Home() {
         )}
       </section>
 
-      <div className="os-grid">
-        {catalog.map((app) => (
-          <button
-            key={app.id}
-            className="os-tile"
-            style={{ '--tile-accent': app.accent } as React.CSSProperties}
-            onClick={() => navigate(`/app/${app.id}`)}
-          >
-            <span className="os-icon" aria-hidden="true">
-              <AppIcon name={app.icon} size={30} />
-            </span>
-            <span className="os-label">{app.name}</span>
-          </button>
-        ))}
-
-      </div>
+      {[
+        { title: 'Practice', description: 'Choose how you want to learn.', ids: ['speed-reader', 'dictation', 'sentence-practice'] },
+        { title: 'Tools', description: 'Plan and support your practice.', ids: ['translator', 'tasks'] },
+      ].map(group => <section className="home-group" key={group.title} aria-labelledby={`home-${group.title.toLowerCase()}`}>
+        <div className="home-group-heading"><h2 id={`home-${group.title.toLowerCase()}`}>{group.title}</h2><p>{group.description}</p></div>
+        <div className="home-activities">{group.ids.map(id => catalog.find(app => app.id === id)).filter((app): app is NonNullable<typeof app> => Boolean(app)).map(app => <button type="button" key={app.id} className="home-activity" onClick={() => navigate(`/app/${app.id}`)}><span className="home-activity-icon" style={{ '--tile-accent': app.accent } as React.CSSProperties}><AppIcon name={app.icon} size={24} /></span><span><strong>{app.name}</strong><small>{app.tagline}</small></span></button>)}</div>
+      </section>)}
+      <section className="home-group home-timer"><div><h2>Practice timer</h2><p>Focus, take breaks, and track sessions across activities.</p></div><button type="button" onClick={() => navigate('/app/pomodoro')}>Open timer</button></section>
 
       {sheet && (
         <div className="sheet-overlay" role="dialog" aria-modal="true" aria-label="Choose background" onClick={() => setSheet(false)}>

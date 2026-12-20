@@ -1,3 +1,4 @@
+import { useServices } from '../../features/services/store'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 type Entry = {
@@ -28,8 +29,10 @@ export function DictionaryDrawer({ term, onClose }: { term: string; onClose: () 
     if (utterance.current) { window.speechSynthesis?.cancel(); utterance.current = null }
   }
 
+  const dictionaryEnabled = useServices(state => state.dictionaryEnabled)
   useEffect(() => {
     if (!term) return
+    if (!dictionaryEnabled) { setEntries([]); setMessage('Dictionary lookup is disabled in Services & Integrations.'); return }
     const abort = new AbortController()
     setEntries([])
     setMessage('Searching Free Dictionary…')
@@ -47,7 +50,7 @@ export function DictionaryDrawer({ term, onClose }: { term: string; onClose: () 
         setMessage(error instanceof TypeError ? 'Could not reach the dictionary. Check your internet connection.' : error instanceof Error ? error.message : 'Dictionary unavailable.')
       })
     return () => { abort.abort(); stopAudio() }
-  }, [term])
+  }, [term, dictionaryEnabled])
 
   useEffect(() => {
     if (!term) return

@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { House, Settings } from 'lucide-react'
 
 const tabs = [
@@ -7,10 +7,11 @@ const tabs = [
 ]
 
 export default function Nav() {
+  const { pathname } = useLocation()
   return (
     <nav className="nav" aria-label={'Main navigation'}>
       {tabs.map(({ to, en, Icon, end }) => (
-        <NavLink key={to} to={to} end={end} className={({ isActive }) => (isActive ? 'active' : '')}>
+        <NavLink key={to} to={to} end={end} className={({ isActive }) => (isActive || (to === '/profile' && pathname.startsWith('/settings/')) ? 'active' : '')}>
           <span className="nav-icon" aria-hidden="true">
             <Icon size={20} strokeWidth={1.8} />
           </span>
