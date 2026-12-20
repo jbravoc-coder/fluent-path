@@ -104,6 +104,7 @@ export default function Home() {
     <main className="os" style={{ background }}>
       <div className="os-scrim" aria-hidden="true" />
 
+      <div className="home-shell">
       <header className="os-top">
         <Brand />
         <div className="os-clock">
@@ -144,6 +145,8 @@ export default function Home() {
         <div className="home-activities">{group.ids.map(id => catalog.find(app => app.id === id)).filter((app): app is NonNullable<typeof app> => Boolean(app)).map(app => <button type="button" key={app.id} className="home-activity" onClick={() => navigate(`/app/${app.id}`)}><span className="home-activity-icon" style={{ '--tile-accent': app.accent } as React.CSSProperties}><AppIcon name={app.icon} size={24} /></span><span><strong>{app.name}</strong><small>{app.tagline}</small></span></button>)}</div>
       </section>)}
       <section className="home-group home-timer"><div><h2>Practice timer</h2><p>Focus, take breaks, and track sessions across activities.</p></div><button type="button" onClick={() => navigate('/app/pomodoro')}>Open timer</button></section>
+
+      </div>
 
       {sheet && (
         <div className="sheet-overlay" role="dialog" aria-modal="true" aria-label="Choose background" onClick={() => setSheet(false)}>

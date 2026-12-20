@@ -124,11 +124,11 @@
   --color-palette-ffffffd6: #ffffffd6;
   --color-palette-ffffffd9: #ffffffd9;
   --color-palette-ffffffee: #ffffffee;
-  --color-practice-accent: #176e58;
-  --color-practice-border: #6c8178;
-  --color-practice-control: #145540;
-  --color-practice-ink: #14251f;
-  --color-practice-muted: #526960;
+  --color-practice-accent: #264f7a;
+  --color-practice-border: #718396;
+  --color-practice-control: #18385d;
+  --color-practice-ink: #0b192c;
+  --color-practice-muted: #455970;
   --color-reader-accent: #284b3c;
   --color-reader-background: #f5f1e9;
   --color-reader-border: #d9d9cb;
@@ -138,9 +138,9 @@
   --color-reader-soft: #eaece2;
   --color-reader-stress: #97412d;
   --color-reader-surface: #fffdf8;
-  --color-timer-focus: #87373e;
-  --color-timer-long-break: #315d76;
-  --color-timer-short-break: #24665f;
+  --color-timer-focus: #15365d;
+  --color-timer-long-break: #394d75;
+  --color-timer-short-break: #284e6d;
   --color-white: #fff;
 
   color-scheme: light;
@@ -150,21 +150,21 @@
   --surface-2: var(--color-palette-f7f9fa);
   --surface-3: var(--color-palette-eef2f3);
   --line: var(--color-palette-e2e9ea);
-  --line-strong: #71847b;
+  --line-strong: #718396;
   --ink: var(--color-palette-0b192c);
   --ink-2: var(--color-palette-162c46);
   --muted: #53656f;
   --muted-2: #53656f;
-  --accent: var(--color-palette-2e9e75);
-  --accent-ink: #1f6d57;
-  --accent-soft: var(--color-palette-d6efe6);
+  --accent: #315f91;
+  --accent-ink: #254e78;
+  --accent-soft: #e8f0fa;
   --navy: var(--color-palette-0b192c);
   --danger: var(--color-palette-b84a44);
   --radius: 14px;
   --nav-h: 64px;
   --safe-b: env(safe-area-inset-bottom, 0px);
   --shadow: 0 6px 22px var(--color-palette-213b3610);
-  --font-brand: "Trebuchet MS", "Trebuchet", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: var(--font-ui);
   --font-ui: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Activity accents and built-in Home backgrounds. */
   --activity-reader: #6366f1;
@@ -178,6 +178,6 @@
   --wallpaper-forest: linear-gradient(165deg,#0f2f26 0%,#12352a 55%,#0b192c 100%);
   --wallpaper-ember: linear-gradient(165deg,#2b1420 0%,#4a2230 55%,#0b192c 100%);
   --wallpaper-sand: linear-gradient(165deg,#3b2f2a 0%,#5c4a3f 55%,#241d1a 100%);
-  --font-reader-ui: system-ui, sans-serif;
+  --font-reader-ui: var(--font-ui);
   --font-reading-default: Charter, Georgia, serif;
 }

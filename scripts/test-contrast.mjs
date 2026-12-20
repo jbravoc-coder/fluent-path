@@ -38,9 +38,9 @@ for (const theme of THEMES) {
 check('Shared form borders', token('line-strong'), white, 3)
 check('Practice form borders', token('color-practice-border'), white, 3)
 check('Secondary text', token('muted'), white, 4.5)
-check('Guest badge', token('accent-ink'), rgb('#d6efe6'), 4.5)
-// Worst case for dark Home text is black beneath the light Home scrim.
-const homeBackground = rgb('#ffffff').map(channel => channel * 0.97)
+check('Guest badge', token('accent-ink'), token('accent-soft'), 4.5)
+// Home text sits on an opaque surface regardless of the selected background.
+const homeBackground = white
 check('Home text on a dark image', rgb('#0b192c'), homeBackground, 4.5)
 check('Home secondary text on a dark image', token('muted'), homeBackground, 4.5)
 check('Home sign-in link on a dark image', token('accent-ink'), homeBackground, 4.5)
