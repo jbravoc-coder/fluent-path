@@ -1,23 +1,23 @@
-.dictation-app{color:#14251f;font:14px/1.5 Inter,system-ui,sans-serif;padding:28px max(20px,calc((100% - 1050px)/2));max-height:100%;overflow:auto;background:#f6f9f8;min-height:100%}
+.dictation-app{color:var(--color-practice-ink);font:14px/1.5 var(--font-ui);padding:28px max(20px,calc((100% - 1050px)/2));max-height:100%;overflow:auto;background:var(--color-palette-f6f9f8);min-height:100%}
 .dictation-app *{box-sizing:border-box}
 .dictation-app header{margin-bottom:25px}
-.dictation-app header p{font-size:10px;color:#23846c;letter-spacing:1.4px;font-weight:800}
+.dictation-app header p{font-size:10px;color:var(--color-palette-23846c);letter-spacing:1.4px;font-weight:800}
 .dictation-app h1{font-size:30px;letter-spacing:-1px;line-height:1.1;margin:6px 0}
-.dictation-app header span,.dictation-app small,.mc-note{color:#71847b;font-size:12px}
+.dictation-app header span,.dictation-app small,.mc-note{color:var(--color-palette-71847b);font-size:12px}
 .dictation-app h2{font-size:16px;margin:0 0 14px}
-.mc-panel{border:1px solid #e2eae5;border-radius:12px;padding:18px;background:#fff;margin-bottom:14px}
+.mc-panel{border:1px solid var(--color-palette-e2eae5);border-radius:12px;padding:18px;background:var(--color-white);margin-bottom:14px}
 .mc-panel label{display:block;font-weight:700;font-size:12px;margin:12px 0}
-.mc-panel select{display:block;width:100%;border:1px solid #dce5df;background:#fff;border-radius:8px;min-height:42px;padding:9px;font:inherit;margin-top:5px}
+.mc-panel select{display:block;width:100%;border:1px solid var(--color-palette-dce5df);background:var(--color-white);border-radius:8px;min-height:42px;padding:9px;font:inherit;margin-top:5px}
 .mc-panel summary{cursor:pointer;font-weight:700}
 .mc-panel p{font-size:12px}
-.mc-hero{background:#153c32;color:#fff;border-radius:12px;padding:20px;margin-bottom:15px}
+.mc-hero{background:var(--color-palette-153c32);color:var(--color-white);border-radius:12px;padding:20px;margin-bottom:15px}
 .mc-hero>*{display:block}
-.mc-result-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf2ee;font-size:13px}
+.mc-result-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--color-palette-edf2ee);font-size:13px}
 .mc-result-row strong{white-space:nowrap}
-.mc-btn{border:1px solid #d6e2da;background:#fff;color:#176e58;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer}
-.dictation-app textarea{width:100%;min-height:120px;padding:12px;border:1px solid #dce5df;border-radius:8px;font:inherit}
+.mc-btn{border:1px solid var(--color-palette-d6e2da);background:var(--color-white);color:var(--color-practice-accent);border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer}
+.dictation-app textarea{width:100%;min-height:120px;padding:12px;border:1px solid var(--color-palette-dce5df);border-radius:8px;font:inherit}
 .dictation-app audio{display:block;max-width:100%;margin-top:12px}
-.dict-correct{background:#d9f1e5;color:#155a3d}
-.dict-missing{background:#fff0c9;color:#714f00}
-.dict-wrong{background:#ffe2dd;color:#9c2f24;text-decoration:line-through}
+.dict-correct{background:var(--color-palette-d9f1e5);color:var(--color-palette-155a3d)}
+.dict-missing{background:var(--color-palette-fff0c9);color:var(--color-palette-714f00)}
+.dict-wrong{background:var(--color-palette-ffe2dd);color:var(--color-palette-9c2f24);text-decoration:line-through}
 @media(max-width:700px){.dictation-app h1{font-size:26px}}

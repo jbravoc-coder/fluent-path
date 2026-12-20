@@ -28,6 +28,24 @@ npm run preview   # Preview the production build
 - **English Translator:** translate short Spanish passages into English using MyMemory. Requests are limited to 500 UTF-8 bytes.
 - **Reading library and settings:** manage readings, preferences, and backups. Account sign-in is optional.
 
+## Visual system
+
+Fixed interface colors, typeface stacks, activity accents, and Home background presets are defined in `src/styles/tokens.css`. The shell maps palette values to roles such as `--surface`, `--ink`, and `--accent`; activity styles consume those tokens or their own named practice and timer roles. This retains the existing visual appearance while giving shared values one source of truth. Hex-named palette tokens preserve less common existing shades and can be given semantic names when their roles are consolidated.
+
+```mermaid
+flowchart TD
+  Tokens[Shared palette and typeface tokens] --> Shell[Shell: surfaces, text and controls]
+  Tokens --> Activities[Dictation, tasks and translator]
+  Tokens --> Timer[Timer: focus and break colors]
+  Tokens --> Defaults[Reader default colors and fonts]
+  ReaderSettings[Saved reader theme and font] --> Reader[Reader]
+  Defaults --> Reader
+  Reader --> Host[Matching reader host bar]
+  TimerState[Focus / short break / long break] --> Timer
+```
+
+The timer's red, teal, and blue distinguish session phases; the same white text is used on each. Their base color contrast ratios are approximately 5.60:1, 4.68:1, and 5.31:1, respectively. These calculations cover the solid backgrounds only, not every translucent panel or state. Practice content uses dark text on light cards; the reader separately maintains its selectable light and dark themes and reading fonts. User-selected reader themes are defined as data in `SettingsPanel.tsx` because they are saved preferences and their colors are also used by the host bar. Uploaded Home backgrounds are user data, not fixed palette values. Browser and system fallback fonts may differ by device.
+
 ## Architecture
 
 ```mermaid

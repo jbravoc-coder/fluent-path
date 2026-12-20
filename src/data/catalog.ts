@@ -11,7 +11,7 @@ export const catalog: MiniApp[] = [
     category: 'Languages',
     access: 'guest',
     kind: 'react',
-    accent: '#6366f1',
+    accent: 'var(--activity-reader)',
     tags: ['reading', 'languages', 'wpm', 'kokoro', 'audio', 'fluency'],
     version: '1.0.0',
     sizeLabel: 'Built in',
@@ -26,7 +26,7 @@ export const catalog: MiniApp[] = [
     category: 'Languages',
     access: 'guest',
     kind: 'react',
-    accent: '#087e79',
+    accent: 'var(--activity-dictation)',
     tags: ['dictation', 'languages', 'listening', 'kokoro', 'transcription'],
     version: '1.0.0',
     sizeLabel: '16 KB',
@@ -34,19 +34,19 @@ export const catalog: MiniApp[] = [
   {
     id: 'pomodoro', name: 'Practice Timer', tagline: 'Focus and take regular breaks',
     description: 'Use a shared focus timer while reading, listening, and completing English practice tasks.',
-    icon: 'timer', category: 'Languages', access: 'guest', kind: 'react', accent: '#c56b3e',
+    icon: 'timer', category: 'Languages', access: 'guest', kind: 'react', accent: 'var(--activity-timer)',
     tags: ['focus', 'practice', 'timer', 'pomodoro'], version: '1.0.0', sizeLabel: 'Built in',
   },
   {
     id: 'tasks', name: 'Practice Tasks', tagline: 'Plan your English practice',
     description: 'Create, edit, complete, and organize your own English-learning goals on this device.',
-    icon: 'tasks', category: 'Languages', access: 'guest', kind: 'react', accent: '#347c68',
+    icon: 'tasks', category: 'Languages', access: 'guest', kind: 'react', accent: 'var(--activity-tasks)',
     tags: ['tasks', 'practice', 'goals', 'study'], version: '1.0.0', sizeLabel: 'Built in',
   },
   {
     id: 'translator', name: 'English Translator', tagline: 'Translate short passages into English',
     description: 'Translate source text into English using an external service and review the result.',
-    icon: 'translate', category: 'Languages', access: 'guest', kind: 'react', accent: '#5966b3',
+    icon: 'translate', category: 'Languages', access: 'guest', kind: 'react', accent: 'var(--activity-translator)',
     tags: ['translation', 'vocabulary', 'writing'], version: '1.0.0', sizeLabel: 'Built in',
   }
 ]

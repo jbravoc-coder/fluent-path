@@ -7,11 +7,11 @@ import AppIcon from '../components/AppIcon'
 import Brand from '../components/Brand'
 
 const PRESETS: Record<string, string> = {
-  noche: 'linear-gradient(165deg,#0b192c 0%,#12314a 55%,#16455f 100%)',
-  dia: 'linear-gradient(165deg,#2bb3f0 0%,#1fc3b2 60%,#16b09b 100%)',
-  bosque: 'linear-gradient(165deg,#0f2f26 0%,#12352a 55%,#0b192c 100%)',
-  brasa: 'linear-gradient(165deg,#2b1420 0%,#4a2230 55%,#0b192c 100%)',
-  arena: 'linear-gradient(165deg,#3b2f2a 0%,#5c4a3f 55%,#241d1a 100%)',
+  noche: 'var(--wallpaper-night)',
+  dia: 'var(--wallpaper-day)',
+  bosque: 'var(--wallpaper-forest)',
+  brasa: 'var(--wallpaper-ember)',
+  arena: 'var(--wallpaper-sand)',
 }
 
 interface Wallpaper {
