@@ -125,7 +125,7 @@
   --color-palette-ffffffd9: #ffffffd9;
   --color-palette-ffffffee: #ffffffee;
   --color-practice-accent: #176e58;
-  --color-practice-border: #c7dcd3;
+  --color-practice-border: #6c8178;
   --color-practice-control: #145540;
   --color-practice-ink: #14251f;
   --color-practice-muted: #526960;
@@ -138,9 +138,9 @@
   --color-reader-soft: #eaece2;
   --color-reader-stress: #97412d;
   --color-reader-surface: #fffdf8;
-  --color-timer-focus: #a9494e;
-  --color-timer-long-break: #3e718e;
-  --color-timer-short-break: #397f79;
+  --color-timer-focus: #87373e;
+  --color-timer-long-break: #315d76;
+  --color-timer-short-break: #24665f;
   --color-white: #fff;
 
   color-scheme: light;
@@ -150,13 +150,13 @@
   --surface-2: var(--color-palette-f7f9fa);
   --surface-3: var(--color-palette-eef2f3);
   --line: var(--color-palette-e2e9ea);
-  --line-strong: var(--color-palette-d6e0e3);
+  --line-strong: #71847b;
   --ink: var(--color-palette-0b192c);
   --ink-2: var(--color-palette-162c46);
-  --muted: var(--color-palette-667783);
-  --muted-2: var(--color-palette-8a9ba2);
+  --muted: #53656f;
+  --muted-2: #53656f;
   --accent: var(--color-palette-2e9e75);
-  --accent-ink: var(--color-palette-247763);
+  --accent-ink: #1f6d57;
   --accent-soft: var(--color-palette-d6efe6);
   --navy: var(--color-palette-0b192c);
   --danger: var(--color-palette-b84a44);

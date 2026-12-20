@@ -44,7 +44,7 @@ flowchart TD
   TimerState[Focus / short break / long break] --> Timer
 ```
 
-The timer's red, teal, and blue distinguish session phases; the same white text is used on each. Their base color contrast ratios are approximately 5.60:1, 4.68:1, and 5.31:1, respectively. These calculations cover the solid backgrounds only, not every translucent panel or state. Practice content uses dark text on light cards; the reader separately maintains its selectable light and dark themes and reading fonts. User-selected reader themes are defined as data in `SettingsPanel.tsx` because they are saved preferences and their colors are also used by the host bar. Uploaded Home backgrounds are user data, not fixed palette values. Browser and system fallback fonts may differ by device.
+The timer's red, teal, and blue distinguish session phases; the same white text is used on each. Their base color contrast ratios are approximately 7.94:1, 6.69:1, and 7.10:1, respectively. Automated checks cover both the solid backgrounds and the translucent timer panel, plus text and control boundaries for every reader theme. Home applies a dark scrim to keep its text legible over user-selected images. Practice content uses dark text on light cards; the reader separately maintains its selectable light and dark themes and reading fonts. User-selected reader themes are defined as data in `SettingsPanel.tsx` because they are saved preferences and their colors are also used by the host bar. Uploaded Home backgrounds are user data, not fixed palette values. Browser and system fallback fonts may differ by device.
 
 ## Architecture
 
