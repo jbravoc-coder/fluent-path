@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { User } from 'lucide-react'
 import { catalog } from '../data/catalog'
@@ -5,9 +6,24 @@ import { useAuth, useSession } from '../state/auth'
 import { useLibrary } from '../state/library'
 import Brand from '../components/Brand'
 import BackupPanel from '../features/backup/BackupPanel'
+import { THEMES } from '../miniapps/speed-reader/SettingsPanel'
+import { loadSettings, saveReaderAppearance, SETTINGS_KEY, type ReaderSettings } from '../miniapps/speed-reader/reader-model'
 
 export default function Profile() {
   const navigate = useNavigate()
+  const [readerSettings, setReaderSettings] = useState(loadSettings)
+  const [appearanceError, setAppearanceError] = useState('')
+  const refreshReaderSettings = () => setReaderSettings(loadSettings())
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => { if (event.key === SETTINGS_KEY || event.key === null) refreshReaderSettings() }
+    window.addEventListener('storage', onStorage)
+    window.addEventListener('focus', refreshReaderSettings)
+    return () => { window.removeEventListener('storage', onStorage); window.removeEventListener('focus', refreshReaderSettings) }
+  }, [])
+  function updateAppearance(patch: Partial<Pick<ReaderSettings, 'theme' | 'dark' | 'readingFont' | 'font'>>) {
+    try { setReaderSettings(saveReaderAppearance(patch)); setAppearanceError('') }
+    catch { setAppearanceError('Could not save reader appearance. Check your browser storage or restore a backup.') }
+  }
   const { user, guest, signedIn } = useSession()
   const signOut = useAuth((s) => s.signOut)
   const startupApp = useLibrary((s) => s.startupApp)
@@ -51,7 +67,16 @@ export default function Profile() {
         </label>
       </div>
 
-      <BackupPanel />
+      <section className="card reader-appearance" id="reader-appearance" aria-labelledby="reader-appearance-title">
+        <h2 id="reader-appearance-title">Reader appearance</h2>
+        <p className="note">Choose the theme, font, and default text size for Speed Reader. Individual readings may have their own saved size.</p>
+        <fieldset className="appearance-themes"><legend>Theme</legend><div className="appearance-theme-grid">{THEMES.map(theme => <button key={theme.id} type="button" className="appearance-theme" aria-pressed={readerSettings.theme === theme.id} onClick={() => updateAppearance({ theme: theme.id, dark: theme.dark })}><span className="appearance-swatch" style={{ color: theme.ink, background: theme.panel, borderColor: theme['button-line'] }}><b style={{ color: theme.stress }}>A</b>a</span>{theme.name}</button>)}</div></fieldset>
+        <label className="appearance-field">Reading font<select value={readerSettings.readingFont} onChange={event => updateAppearance({ readingFont: event.target.value })}><option value="serif">Book serif</option><option value="sans">Clean sans</option><option value="rounded">Rounded</option><option value="classic">Classic</option><option value="mono">Typewriter</option></select></label>
+        <label className="appearance-field">Text size <span><input type="range" min="28" max="88" step="2" value={readerSettings.font} onChange={event => updateAppearance({ font: event.target.value })} /><output>{readerSettings.font} px</output></span></label>
+        {appearanceError && <p role="alert" className="appearance-error">{appearanceError}</p>}
+      </section>
+
+      <BackupPanel onRestored={refreshReaderSettings} />
 
       <div className="card" style={{ marginTop: 14 }}>
         <div className="cta-row">

@@ -35,6 +35,18 @@ export function loadSettings(): ReaderSettings {
 }
 export function saveSettings(settings: ReaderSettings): void { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)) }
 
+/** Update only reader appearance while preserving old and unknown settings. */
+export function saveReaderAppearance(patch: Partial<Pick<ReaderSettings, 'theme' | 'dark' | 'readingFont' | 'font'>>): ReaderSettings {
+  const raw = localStorage.getItem(SETTINGS_KEY)
+  const saved: unknown = raw === null ? {} : JSON.parse(raw)
+  if (!saved || typeof saved !== 'object' || Array.isArray(saved)) throw new Error('Saved reader settings could not be read. Restore a backup before changing them.')
+  const old = saved as Partial<ReaderSettings>
+  const settings = { ...DEFAULT_SETTINGS, ...old, theme: old.theme || (old.dark ? 'forest' : DEFAULT_SETTINGS.theme), ...patch }
+  saveSettings(settings)
+  return settings
+}
+
+
 /** Each reading can restore its own pace, but theme and font are global. */
 export function settingsForReading(current: ReaderSettings, saved: unknown): ReaderSettings {
   if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return current

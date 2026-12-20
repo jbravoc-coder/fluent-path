@@ -6,7 +6,7 @@ Status: **implementation integrated and audited**, with the verification limits 
 
 - [x] Inventory the original implementation, dependencies, settings, and storage.
 - [x] Preserve the `EnglishLabSpeedReader` IndexedDB database, version 1 audio migration, metadata backup, and unknown fields; test reading, writing, deletion, storage failures, and backup recovery.
-- [x] Preserve settings, themes, and fonts; apply the theme to the host bar.
+- [x] Preserve settings, themes, and fonts; apply the theme to the host bar. Reader appearance controls are available in central Settings and keep the existing saved preferences.
 - [x] Implement scrolling and grouped reading, controls, pauses, progress, shortcuts, and focus; test in a browser and on a narrow screen.
 - [x] Integrate selection and dictionary lookups; check definitions, attribution, Cambridge links, and device pronunciation.
 - [x] Implement the library, editor, covers, syllable marking, and rich paste; check creation, editing, and reopening.

@@ -21,7 +21,7 @@ npm run preview   # Preview the production build
 
 ## Features
 
-- **Speed Reader:** read by word, group, or scrolling text; adjust speed, font, and theme; look up words; manage readings; play and synchronize audio; align words with audio; practice reading aloud; and import, export, or back up content.
+- **Speed Reader:** read by word, group, or scrolling text; adjust speed and reading mode; choose the theme, font, and default text size in Settings; look up words; manage readings; play and synchronize audio; align words with audio; practice reading aloud; and import, export, or back up content.
 - **Dictation:** listen to English sentences, transcribe them, and compare your answers.
 - **Practice Timer:** connect a focus session to a task, run short and long breaks, adjust lengths and the long-break interval, and see completed sessions and daily practice minutes. A floating control remains available across activities. Optional sound and browser notifications alert you while the app is open; the timer resumes from its saved deadline when reopened.
 - **Practice Tasks:** create, edit, complete, and delete personal English-learning goals stored on this device. Estimate focus sessions and see how many were completed for each task.
@@ -38,13 +38,13 @@ flowchart TD
   Tokens --> Activities[Dictation, tasks and translator]
   Tokens --> Timer[Timer: focus and break colors]
   Tokens --> Defaults[Reader default colors and fonts]
-  ReaderSettings[Saved reader theme and font] --> Reader[Reader]
+  ReaderSettings[Settings: saved reader appearance] --> Reader[Reader]
   Defaults --> Reader
   Reader --> Host[Matching reader host bar]
   TimerState[Focus / short break / long break] --> Timer
 ```
 
-The timer's red, teal, and blue distinguish session phases; the same white text is used on each. Their base color contrast ratios are approximately 7.94:1, 6.69:1, and 7.10:1, respectively. Automated checks cover both the solid backgrounds and the translucent timer panel, plus text and control boundaries for every reader theme. Home applies a dark scrim to keep its text legible over user-selected images. Practice content uses dark text on light cards; the reader separately maintains its selectable light and dark themes and reading fonts. User-selected reader themes are defined as data in `SettingsPanel.tsx` because they are saved preferences and their colors are also used by the host bar. Uploaded Home backgrounds are user data, not fixed palette values. Browser and system fallback fonts may differ by device.
+The timer's red, teal, and blue distinguish session phases; the same white text is used on each. Their base color contrast ratios are approximately 7.94:1, 6.69:1, and 7.10:1, respectively. Automated checks cover both the solid backgrounds and the translucent timer panel, plus text and control boundaries for every reader theme. Home applies a dark scrim to keep its text legible over user-selected images. Practice content uses dark text on light cards; the reader separately maintains its selectable light and dark themes and reading fonts. Reader appearance controls are in Settings; theme definitions remain shared with the reader and its host bar. Preferences use the existing reader settings record, and individual readings may retain their own text size. Uploaded Home backgrounds are user data, not fixed palette values. Browser and system fallback fonts may differ by device.
 
 ## Architecture
 

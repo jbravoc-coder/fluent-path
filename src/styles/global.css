@@ -860,3 +860,17 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: var(--ink);
   border-bottom-color: rgba(255, 255, 255, 0.1);
 }
+
+.reader-appearance { margin-top: 14px; }
+.reader-appearance h2 { font-size: 18px; margin-bottom: 8px; }
+.appearance-themes { border: 0; padding: 0; margin: 18px 0; }
+.appearance-themes legend, .appearance-field { font-size: 13px; font-weight: 700; }
+.appearance-theme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin-top: 8px; }
+.appearance-theme { display: grid; gap: 6px; border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; }
+.appearance-theme[aria-pressed=true] { outline: 3px solid var(--accent-ink); outline-offset: 1px; }
+.appearance-swatch { display: block; padding: 8px; border: 1px solid; border-radius: 5px; font: 24px var(--font-reading-default); }
+.appearance-field { display: grid; gap: 8px; margin-top: 16px; }
+.appearance-field select { max-width: 320px; padding: 9px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
+.appearance-field span { display: flex; align-items: center; gap: 12px; }
+.appearance-field input { width: min(100%, 280px); accent-color: var(--accent-ink); }
+.appearance-error { color: var(--danger); margin-top: 12px; }

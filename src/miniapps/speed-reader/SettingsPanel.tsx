@@ -23,9 +23,7 @@ export function SettingsPanel({ settings, onChange, audioDuration, wordCount }: 
   return <section className="sr-settings" aria-label="Display settings">
     <label>Reading speed <input type="range" min="60" max="600" step="10" disabled={matchesAudio} value={settings.speed} onChange={event => update('speed', event.target.value)} /><output>{matchesAudio ? `${Math.round(wordCount * 60 / audioDuration)} WPM · audio` : `${settings.speed} WPM`}</output></label>
     <label>Reading mode <select value={settings.group} onChange={event => update('group', event.target.value)}><option value="scroll">Scrolling passage</option><option value="1">One word</option>{[2,3,4,5].map(value => <option key={value} value={value}>Groups of {value}</option>)}</select></label>
-    <label>Text size <input type="range" min="28" max="88" step="2" value={settings.font} onChange={event => update('font', event.target.value)} /><output>{settings.font} px</output></label>
     <label hidden={settings.group === 'scroll'}>Punctuation pauses <select value={settings.pause} onChange={event => update('pause', event.target.value)}><option value="0">Off</option><option value="0.5">Gentle</option><option value="1">Long</option></select></label>
-    <fieldset><legend>Theme</legend><div className="sr-themes">{THEMES.map(theme => <button key={theme.id} type="button" aria-pressed={settings.theme === theme.id} onClick={() => onChange({ ...settings, theme: theme.id, dark: theme.dark })}><span style={{ color: theme.ink, background: theme.panel, borderColor: theme.line }}><i style={{ color: theme.stress }}>A</i>a</span>{theme.name}</button>)}</div></fieldset>
-    <label>Reading font <select value={settings.readingFont} onChange={event => update('readingFont', event.target.value)}><option value="serif">Book serif</option><option value="sans">Clean sans</option><option value="rounded">Rounded</option><option value="classic">Classic</option><option value="mono">Typewriter</option></select></label>
+    <p>Theme, reading font, and text size are available in the main Settings screen.</p>
   </section>
 }
