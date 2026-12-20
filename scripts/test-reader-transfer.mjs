@@ -32,4 +32,4 @@ assert.equal((await library.listReadings()).length, 1)
 // A backup must not silently omit audio when a stored record says it exists.
 await library.saveReading({ id: 'missing-audio', title: 'Missing', passage: 'Text', hasAudio: true })
 await assert.rejects(() => transfer.buildArchive('missing-audio'), /Audio.*missing/)
-console.log('Speed Reader: ZIP anterior, audio, marcas e importación atómica verificados.')
+console.log('Legacy ZIP, audio, timing, and import verified.')

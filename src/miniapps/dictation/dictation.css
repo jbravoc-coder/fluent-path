@@ -1,3 +1,23 @@
-.mini-calculator{color:#14251f;font:14px/1.5 Inter,system-ui,sans-serif;padding:28px max(20px,calc((100% - 1050px)/2));max-height:100%;overflow:auto;background:#f6f9f8;min-height:100%}.mini-calculator *{box-sizing:border-box}.mini-calculator header{margin-bottom:25px}.mini-calculator header p{font-size:10px;color:#23846c;letter-spacing:1.4px;font-weight:800}.mini-calculator h1{font-size:30px;letter-spacing:-1px;line-height:1.1;margin:6px 0}.mini-calculator header span,.mini-calculator small,.mc-note{color:#71847b;font-size:12px}.mini-calculator h2{font-size:16px;margin:0 0 14px}.mc-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mc-panel{border:1px solid #e2eae5;border-radius:12px;padding:18px;background:#fff;margin-bottom:14px}.mc-panel label{display:block;font-weight:700;font-size:12px;margin:12px 0}.mc-panel input,.mc-panel select{display:block;width:100%;border:1px solid #dce5df;background:#fff;border-radius:8px;min-height:42px;padding:9px;font:inherit;margin-top:5px}.mc-panel summary{cursor:pointer;font-weight:700}.mc-panel p{font-size:12px}.mc-hero{background:#153c32;color:#fff;border-radius:12px;padding:20px;margin-bottom:15px}.mc-hero>*{display:block}.mc-hero strong{font-size:30px;letter-spacing:-1px}.mc-hero small{color:#c8ddd0}.mc-result-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf2ee;font-size:13px}.mc-result-row strong{white-space:nowrap}.mc-btn{border:1px solid #d6e2da;background:#fff;color:#176e58;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer}.mc-warning,.mc-error{padding:12px;border-radius:8px;background:#fff5e3;color:#865b20;font-size:12px}.mc-input-row{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;align-items:end;gap:7px;margin-bottom:8px}.mc-input-row input{min-width:0}.mini-calculator table{border-collapse:collapse;width:100%;font-size:12px}.mini-calculator th,.mini-calculator td{text-align:left;padding:9px;border-bottom:1px solid #edf2ee}@media(max-width:700px){.mc-layout{grid-template-columns:1fr}.mini-calculator h1{font-size:26px}}
-.mini-calculator textarea{width:100%;min-height:120px;padding:12px;border:1px solid #dce5df;border-radius:8px;font:inherit}.mini-calculator audio{display:block;max-width:100%;margin-top:12px}.dict-correct{background:#d9f1e5;color:#155a3d}.dict-missing{background:#fff0c9;color:#714f00}.dict-wrong{background:#ffe2dd;color:#9c2f24;text-decoration:line-through}
-.mc-actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.mc-dgi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.mini-calculator fieldset{border:1px solid #e2eae5;border-radius:9px;margin:12px 0}@media(max-width:600px){.mc-dgi-grid{grid-template-columns:1fr}}
+.dictation-app{color:#14251f;font:14px/1.5 Inter,system-ui,sans-serif;padding:28px max(20px,calc((100% - 1050px)/2));max-height:100%;overflow:auto;background:#f6f9f8;min-height:100%}
+.dictation-app *{box-sizing:border-box}
+.dictation-app header{margin-bottom:25px}
+.dictation-app header p{font-size:10px;color:#23846c;letter-spacing:1.4px;font-weight:800}
+.dictation-app h1{font-size:30px;letter-spacing:-1px;line-height:1.1;margin:6px 0}
+.dictation-app header span,.dictation-app small,.mc-note{color:#71847b;font-size:12px}
+.dictation-app h2{font-size:16px;margin:0 0 14px}
+.mc-panel{border:1px solid #e2eae5;border-radius:12px;padding:18px;background:#fff;margin-bottom:14px}
+.mc-panel label{display:block;font-weight:700;font-size:12px;margin:12px 0}
+.mc-panel select{display:block;width:100%;border:1px solid #dce5df;background:#fff;border-radius:8px;min-height:42px;padding:9px;font:inherit;margin-top:5px}
+.mc-panel summary{cursor:pointer;font-weight:700}
+.mc-panel p{font-size:12px}
+.mc-hero{background:#153c32;color:#fff;border-radius:12px;padding:20px;margin-bottom:15px}
+.mc-hero>*{display:block}
+.mc-result-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf2ee;font-size:13px}
+.mc-result-row strong{white-space:nowrap}
+.mc-btn{border:1px solid #d6e2da;background:#fff;color:#176e58;border-radius:8px;padding:9px 12px;font-weight:700;cursor:pointer}
+.dictation-app textarea{width:100%;min-height:120px;padding:12px;border:1px solid #dce5df;border-radius:8px;font:inherit}
+.dictation-app audio{display:block;max-width:100%;margin-top:12px}
+.dict-correct{background:#d9f1e5;color:#155a3d}
+.dict-missing{background:#fff0c9;color:#714f00}
+.dict-wrong{background:#ffe2dd;color:#9c2f24;text-decoration:line-through}
+@media(max-width:700px){.dictation-app h1{font-size:26px}}

@@ -11,6 +11,7 @@ import AppHost from './screens/AppHost'
 import AuthCallback from './screens/AuthCallback'
 import { useLibrary } from './state/library'
 import { appById } from './data/catalog'
+import TimerWidget from './miniapps/pomodoro/TimerWidget'
 
 export default function App() {
   const { pathname } = useLocation()
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="*" element={<Navigate to="/home" replace />} />
       </Routes>
       {chrome && <Nav />}
+      <TimerWidget />
       <Toast />
     </div>
   )

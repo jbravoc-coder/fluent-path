@@ -47,4 +47,4 @@ globalThis.indexedDB = { open() { throw new Error('database unavailable') } }
 await assert.rejects(() => service.deleteAvailableReading(protectedReading.id), /database unavailable/)
 assert.equal(store.get('englishLabSpeedReaderReadings'), beforeDeleteFailure)
 globalThis.indexedDB = realIndexedDB
-console.log('Speed Reader: guardado, edición y eliminación compatibles con la biblioteca original.')
+console.log('Reader library save, edit, and delete verified.')

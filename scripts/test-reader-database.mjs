@@ -52,4 +52,4 @@ assert.equal(await (await library.getReadingAudio('new')).blob.text(), 'new audi
 await library.removeReading('new')
 assert.equal(await library.getReading('new'), undefined)
 assert.equal(await library.getReadingAudio('new'), undefined)
-console.log('Speed Reader: biblioteca anterior y audio migrados sin pérdida.')
+console.log('Legacy reader database and audio migration verified.')

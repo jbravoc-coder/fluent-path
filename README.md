@@ -1,6 +1,6 @@
 # FluentPath
 
-FluentPath is an independent web application for practicing English. It includes Speed Reader and Dictation, a library, a home screen, and a profile with backup and restore. Speed Reader is implemented in React and runs without an iframe. The app can be installed as a progressive web app.
+FluentPath is an independent web application for practicing English. It includes Speed Reader, Dictation, a shared practice timer, practice tasks, and a translator, along with a library and profile with backup and restore. Speed Reader is implemented in React and runs without an iframe. The app can be installed as a progressive web app.
 
 ## Getting started
 
@@ -23,6 +23,9 @@ npm run preview   # Preview the production build
 
 - **Speed Reader:** read by word, group, or scrolling text; adjust speed, font, and theme; look up words; manage readings; play and synchronize audio; align words with audio; practice reading aloud; and import, export, or back up content.
 - **Dictation:** listen to English sentences, transcribe them, and compare your answers.
+- **Practice Timer:** run focus and break sessions, adjust their lengths, and control the timer while using other activities. The timer continues from its saved deadline when the app is reopened.
+- **Practice Tasks:** create, edit, complete, and delete personal English-learning goals stored on this device.
+- **English Translator:** translate short Spanish passages into English using MyMemory. Requests are limited to 500 UTF-8 bytes.
 - **Library and profile:** manage content, preferences, and backups. Account sign-in is optional.
 
 ## Architecture
@@ -35,6 +38,12 @@ flowchart TD
   Host --> Registry[React application registry]
   Registry --> Reader[Speed Reader]
   Registry --> Dictation[Dictation]
+  Registry --> Timer[Practice timer]
+  Registry --> Tasks[Practice tasks]
+  Registry --> Translator[English translator]
+  Timer --> State
+  Tasks --> State
+  Translator --> TranslationService[MyMemory translation service]
   Screens --> State[Zustand and localStorage]
   Reader --> Data[IndexedDB and localStorage]
   Reader --> Audio[Browser audio, speech and alignment workers]
@@ -66,10 +75,14 @@ fluent-path/
 │   ├── components/                     # Shared navigation and interface components
 │   ├── state/                          # Session and library state
 │   ├── data/                           # Application catalog and categories
-│   ├── features/backup/                # Backup, restore, and legacy validation
+│   ├── features/backup/                # Backup, restore, and legacy compatibility
 │   └── miniapps/
 │       ├── registry.tsx                # React application registry
 │       ├── dictation/                  # Listening and transcription exercise
+│       ├── pomodoro/                   # Shared focus timer and settings
+│       ├── tasks/                      # Local practice task list
+│       ├── translator/                 # Spanish-to-English translation
+│       ├── practice/                   # Shared practice interface styles
 │       └── speed-reader/               # Reader interface and services
 │           ├── SpeedReader.tsx          # Reader orchestration
 │           ├── ReadingLibrary.tsx      # Reading library and editor
@@ -94,9 +107,11 @@ fluent-path/
 
 ## Data and privacy
 
-The reader stores readings and audio in the `EnglishLabSpeedReader` IndexedDB database. Settings and supporting metadata use localStorage. Profile backups include readings, audio, preferences, and dictation data; they do not include account sessions or API keys. Existing storage names are retained for compatibility.
+The reader stores readings and audio in the `EnglishLabSpeedReader` IndexedDB database. Settings, tasks, the practice timer, and supporting metadata use localStorage. Profile backups include readings, audio, preferences, dictation data, tasks, and the timer; they do not include account sessions or API keys. Existing storage names are retained for compatibility.
 
-Dictionary lookups and remote content require a connection. Speech and recognition models may need to be downloaded on first use. Optional external AI services receive the content submitted to them; their keys are entered when needed. Microphone recording requires browser permission.
+Older combined backups can still be imported. FluentPath extracts its own data and ignores unrelated sections; it does not write those sections to the device. When a shared older library already exists locally, entries outside FluentPath are preserved during restore.
+
+Dictionary lookups, remote content, and translation require a connection. The translator sends the submitted text to MyMemory; avoid sending private information. Speech and recognition models may need to be downloaded on first use. Optional external AI services receive the content submitted to them; their keys are entered when needed. Microphone recording requires browser permission.
 
 Deploy this application on a separate origin from other applications if their browser storage and service workers must remain independent. Separate paths on the same origin do not provide this isolation.
 

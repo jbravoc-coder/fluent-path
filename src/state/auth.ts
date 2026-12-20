@@ -4,8 +4,6 @@ import { createClient, type Session } from '@supabase/supabase-js'
 
 export interface User { name:string; email:string; plan:'free'|'pro' }
 interface AuthState { user:User|null; guest:boolean; ready:boolean; continueAsGuest:()=>Promise<void>; signOut:()=>Promise<void> }
-// Preserve only a local data migration hint; old demo identity is never trusted as a session.
-export const legacyLocalEmail:string|undefined=(()=>{try{const saved=JSON.parse(localStorage.getItem('mini.auth')||'null');const email=saved?.state?.user?.email;return typeof email==='string'?email:undefined}catch{return undefined}})()
 const url=import.meta.env.VITE_SUPABASE_URL as string|undefined
 const key=import.meta.env.VITE_SUPABASE_ANON_KEY as string|undefined
 export const authConfigured=Boolean(url&&key)

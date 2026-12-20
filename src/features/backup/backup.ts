@@ -1,17 +1,157 @@
 import { openReaderDatabase } from '../../miniapps/speed-reader/database'
-import { isLegacyAccountData } from './legacy-validation'
+import { usePomodoro } from '../../miniapps/pomodoro/store'
+import { useTasks } from '../../miniapps/tasks/store'
+import { preserveOtherLibraryEntries, projectBackup } from './projection'
+import { setRestoring } from './restore-lock'
 
-const sharedKeys=['mini.locale','mini.library','mini.wallpaper','mini.receipts.profile','mini.receipts.history','mini.receipts.draft','mini.receipts.seq','mini.qr.settings','mini.debt.form','mini.childsupport.form','mini.netpay.form','mini.dgi28.draft','mini.liquidation.form','mini.assets.list','el-dictation-history','englishLabReaderSettings','englishLabSpeedReaderReadings','englishLabReadAloudPrefs','englishLabReadAloudHistory'] as const
-type ReaderRecord = Record<string,unknown>
-type Backup={format:'mini-backup';version:1;createdAt:string;local:Record<string,string>;cartera:string|null;reader:Record<string,ReaderRecord[]>|null;media?:ReaderRecord[]|null}
-function carteraKey(){return 'mini.cartera.v1:device'}
-function openMedia(create=false):Promise<IDBDatabase|null>{return new Promise((resolve,reject)=>{let missing=false;const r=indexedDB.open('mini-media',1);r.onupgradeneeded=(event)=>{if(!create&&event.oldVersion===0){missing=true;r.transaction?.abort();return}if(!r.result.objectStoreNames.contains('tracks'))r.result.createObjectStore('tracks',{keyPath:'id'})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>missing?resolve(null):reject(r.error);r.onblocked=()=>reject(new Error('Cierra el Reproductor antes de gestionar el respaldo.'))})}
-const readStore=(db:IDBDatabase,name:string)=>new Promise<ReaderRecord[]>((resolve,reject)=>{const tx=db.transaction(name,'readonly');const r=tx.objectStore(name).getAll();r.onsuccess=()=>resolve(r.result as ReaderRecord[]);r.onerror=()=>reject(r.error)})
-const blobData=(blob:Blob)=>new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)})
-async function encode(value:unknown):Promise<unknown>{if(value instanceof Blob)return {__miniBlob:await blobData(value),type:value.type};if(Array.isArray(value))return Promise.all(value.map(encode));if(value&&typeof value==='object')return Object.fromEntries(await Promise.all(Object.entries(value).map(async([k,v])=>[k,await encode(v)])));return value}
-function decode(value:unknown):unknown{if(Array.isArray(value))return value.map(decode);if(value&&typeof value==='object'){const o=value as Record<string,unknown>;if(typeof o.__miniBlob==='string'){const match=/^data:([^;,]*);base64,([A-Za-z0-9+/=]*)$/.exec(o.__miniBlob);if(!match)throw Error('The backup contains invalid audio.');const bytes=Uint8Array.from(atob(match[2]),c=>c.charCodeAt(0));return new Blob([bytes],{type:match[1]})}return Object.fromEntries(Object.entries(o).map(([k,v])=>[k,decode(v)]))}return value}
-export async function createBackup(email?:string):Promise<Backup>{const local:Record<string,string>={};for(const key of sharedKeys){const value=localStorage.getItem(key);if(value!==null)local[key]=value}const cartera=localStorage.getItem(carteraKey())??(email?localStorage.getItem(`mini.cartera.v1:${email.toLowerCase()}`):null)??localStorage.getItem('mini.cartera.v1:guest');if(cartera!==null&&!isLegacyAccountData(JSON.parse(cartera)))throw Error('Legacy account data is invalid; the backup was not created.')
- let reader:Backup['reader']=null;const db=await openReaderDatabase(false);if(db){try{reader={};for(const name of ['readings','audio'])if(db.objectStoreNames.contains(name))reader[name]=await encode(await readStore(db,name)) as ReaderRecord[]}finally{db.close()}}const mediaDb=await openMedia();let media:ReaderRecord[]|null=null;if(mediaDb){try{media=await encode(await readStore(mediaDb,'tracks')) as ReaderRecord[]}finally{mediaDb.close()}}return {format:'mini-backup',version:1,createdAt:new Date().toISOString(),local,cartera,reader,media}}
-export function parseBackup(text:string):Backup{const d:unknown=JSON.parse(text);if(!d||typeof d!=='object')throw Error('This file is not a compatible backup.');const b=d as Backup;if(b.format!=='mini-backup'||b.version!==1||typeof b.createdAt!=='string'||!Number.isFinite(Date.parse(b.createdAt))||!b.local||typeof b.local!=='object'||Array.isArray(b.local)||!(b.cartera===null||typeof b.cartera==='string'))throw Error('This file is not a compatible backup.');for(const [key,value] of Object.entries(b.local)){if(!sharedKeys.includes(key as typeof sharedKeys[number])||typeof value!=='string')throw Error('The backup contains unsupported data.');if(key==='mini.locale'&&!['es','en'].includes(value))throw Error('The backup language is invalid.');if(key!=='mini.receipts.seq'&&key!=='mini.locale'){try{JSON.parse(value)}catch{throw Error(`The data for ${key} is invalid.`)}}}if(b.cartera!==null&&!isLegacyAccountData(JSON.parse(b.cartera)))throw Error('The backup contains invalid legacy account data.');if(b.reader!==null){if(!b.reader||typeof b.reader!=='object'||Array.isArray(b.reader)||Object.keys(b.reader).some(k=>!['readings','audio'].includes(k)))throw Error('The reading library is invalid.');for(const records of Object.values(b.reader)){if(!Array.isArray(records)||records.some(r=>!r||typeof r!=='object'||typeof r.id!=='string'))throw Error('The reading library contains invalid records.');decode(records)}}if(b.media!==undefined&&b.media!==null){if(!Array.isArray(b.media)||b.media.some(r=>!r||typeof r!=='object'||typeof r.id!=='string'))throw Error('The media library is invalid.');decode(b.media)}return b}
-export async function restoreBackup(backup:Backup){const entries=Object.entries(backup.local);if(backup.cartera!==null)entries.push([carteraKey(),backup.cartera]);const previous=new Map(entries.map(([k])=>[k,localStorage.getItem(k)]));try{for(const [key,value] of entries)localStorage.setItem(key,value);if(backup.reader){const db=await openReaderDatabase(true);if(!db)throw Error('Could not open the Speed Reader library.');try{const names=Object.keys(backup.reader);if(names.some(n=>!db.objectStoreNames.contains(n)))throw Error('The Speed Reader library is not ready for import.');if(names.length)await new Promise<void>((resolve,reject)=>{const tx=db.transaction(names,'readwrite');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Could not import the library.'));for(const n of names)for(const record of backup.reader![n])tx.objectStore(n).put(decode(record))})}finally{db.close()}}if(backup.media){const db=await openMedia(true);if(!db)throw Error('Could not open the media library.');try{await new Promise<void>((resolve,reject)=>{const tx=db.transaction('tracks','readwrite');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Could not import the media library.'));for(const record of backup.media!)tx.objectStore('tracks').put(decode(record))})}finally{db.close()}}}catch(e){for(const [key,value] of previous){if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}throw e}}
-export function downloadBackup(backup:Backup){const url=URL.createObjectURL(new Blob([JSON.stringify(backup)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`fluentpath-backup-${new Date().toLocaleDateString('en-CA')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+// These keys are part of the English application's existing backup format.
+const localKeys = new Set([
+  'mini.locale', 'mini.library', 'mini.wallpaper', 'el-dictation-history',
+  'englishLabReaderSettings', 'englishLabSpeedReaderReadings',
+  'englishLabReadAloudPrefs', 'englishLabReadAloudHistory',
+  'fluentpath.pomodoro.v1', 'fluentpath.tasks.v1',
+])
+type ReaderRecord = Record<string, unknown>
+export type Backup = {
+  format: 'mini-backup'
+  version: 1
+  createdAt: string
+  local: Record<string, string>
+  // Retained as null for compatibility with existing backup readers.
+  cartera: null
+  reader: Record<string, ReaderRecord[]> | null
+  media: null
+}
+
+const readStore = (db: IDBDatabase, name: string) => new Promise<ReaderRecord[]>((resolve, reject) => {
+  const request = db.transaction(name, 'readonly').objectStore(name).getAll()
+  request.onsuccess = () => resolve(request.result as ReaderRecord[])
+  request.onerror = () => reject(request.error)
+})
+const blobData = (blob: Blob) => new Promise<string>((resolve, reject) => {
+  const reader = new FileReader()
+  reader.onload = () => resolve(String(reader.result))
+  reader.onerror = () => reject(reader.error)
+  reader.readAsDataURL(blob)
+})
+async function encode(value: unknown): Promise<unknown> {
+  if (value instanceof Blob) return { __miniBlob: await blobData(value), type: value.type }
+  if (Array.isArray(value)) return Promise.all(value.map(encode))
+  if (value && typeof value === 'object') return Object.fromEntries(await Promise.all(Object.entries(value).map(async ([key, item]) => [key, await encode(item)])))
+  return value
+}
+function decode(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(decode)
+  if (value && typeof value === 'object') {
+    const object = value as Record<string, unknown>
+    if (typeof object.__miniBlob === 'string') {
+      const match = /^data:([^;,]*);base64,([A-Za-z0-9+/=]*)$/.exec(object.__miniBlob)
+      if (!match) throw Error('The backup contains invalid audio.')
+      const bytes = Uint8Array.from(atob(match[2]), char => char.charCodeAt(0))
+      return new Blob([bytes], { type: match[1] })
+    }
+    return Object.fromEntries(Object.entries(object).map(([key, item]) => [key, decode(item)]))
+  }
+  return value
+}
+
+export async function createBackup(): Promise<Backup> {
+  const local: Record<string, string> = {}
+  for (const key of localKeys) {
+    const value = localStorage.getItem(key)
+    if (value !== null) local[key] = value
+  }
+  let reader: Backup['reader'] = null
+  const db = await openReaderDatabase(false)
+  if (db) {
+    try {
+      reader = {}
+      for (const name of ['readings', 'audio']) {
+        if (db.objectStoreNames.contains(name)) reader[name] = await encode(await readStore(db, name)) as ReaderRecord[]
+      }
+    } finally { db.close() }
+  }
+  return projectBackup({ format: 'mini-backup', version: 1, createdAt: new Date().toISOString(), local, cartera: null, reader, media: null })
+}
+
+export function parseBackup(text: string): Backup {
+  const value: unknown = JSON.parse(text)
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error('This file is not a compatible backup.')
+  const input = value as Record<string, unknown>
+  if (input.format !== 'mini-backup' || input.version !== 1 || typeof input.createdAt !== 'string' || !Number.isFinite(Date.parse(input.createdAt)) || !input.local || typeof input.local !== 'object' || Array.isArray(input.local)) throw Error('This file is not a compatible backup.')
+  const local: Record<string, string> = {}
+  for (const [key, item] of Object.entries(input.local)) {
+    // Older combined backups can include data for other applications. Ignore it.
+    if (!localKeys.has(key)) continue
+    if (typeof item !== 'string') throw Error(`The data for ${key} is invalid.`)
+    if (key === 'mini.locale') {
+      if (!['es', 'en'].includes(item)) throw Error('The backup language is invalid.')
+    } else {
+      let decoded: unknown
+      try { decoded = JSON.parse(item) } catch { throw Error(`The data for ${key} is invalid.`) }
+      if (key === 'fluentpath.tasks.v1' || key === 'fluentpath.pomodoro.v1') {
+        if (!decoded || typeof decoded !== 'object' || Array.isArray(decoded)) throw Error(`The data for ${key} is invalid.`)
+        const state = (decoded as { state?: unknown }).state
+        if (!state || typeof state !== 'object' || Array.isArray(state)) throw Error(`The data for ${key} is invalid.`)
+        const data = state as Record<string, unknown>
+        if (key === 'fluentpath.tasks.v1') {
+          if (!Array.isArray(data.tasks) || data.tasks.some(task => !task || typeof task !== 'object' || Array.isArray(task) || typeof task.id !== 'string' || typeof task.text !== 'string' || typeof task.done !== 'boolean' || typeof task.createdAt !== 'string')) throw Error(`The data for ${key} is invalid.`)
+        } else {
+          const minutes = (value: unknown) => typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 120
+          if (!['focus', 'break'].includes(String(data.phase)) || !minutes(data.focusMinutes) || !minutes(data.breakMinutes) || typeof data.remainingMs !== 'number' || !Number.isFinite(data.remainingMs) || data.remainingMs < 0 || data.remainingMs > 120 * 60_000 || !(data.deadline === null || (typeof data.deadline === 'number' && Number.isFinite(data.deadline) && data.deadline >= 0)) || typeof data.completed !== 'number' || !Number.isSafeInteger(data.completed) || data.completed < 0) throw Error(`The data for ${key} is invalid.`)
+        }
+      }
+    }
+    local[key] = item
+  }
+  let reader: Backup['reader'] = null
+  if (input.reader !== null && input.reader !== undefined) {
+    if (!input.reader || typeof input.reader !== 'object' || Array.isArray(input.reader) || Object.keys(input.reader).some(key => !['readings', 'audio'].includes(key))) throw Error('The reading library is invalid.')
+    reader = input.reader as Record<string, ReaderRecord[]>
+    for (const records of Object.values(reader)) {
+      if (!Array.isArray(records) || records.some(record => !record || typeof record !== 'object' || Array.isArray(record) || typeof record.id !== 'string')) throw Error('The reading library contains invalid records.')
+      decode(records)
+    }
+  }
+  return projectBackup({ format: 'mini-backup', version: 1, createdAt: input.createdAt, local, cartera: null, reader, media: null })
+}
+
+export async function restoreBackup(backup: Backup) {
+  // Revalidate and project even when called without parseBackup by a future caller.
+  const safe = parseBackup(JSON.stringify(backup))
+  const entries = Object.entries(safe.local)
+  for (const entry of entries) if (entry[0] === 'mini.library') entry[1] = preserveOtherLibraryEntries(entry[1], localStorage.getItem(entry[0]))
+  const previous = new Map(entries.map(([key]) => [key, localStorage.getItem(key)]))
+  setRestoring(true)
+  try {
+    for (const [key, value] of entries) localStorage.setItem(key, value)
+    if (safe.reader) {
+      const db = await openReaderDatabase(true)
+      if (!db) throw Error('Could not open the Speed Reader library.')
+      try {
+        const names = Object.keys(safe.reader)
+        if (names.some(name => !db.objectStoreNames.contains(name))) throw Error('The Speed Reader library is not ready for import.')
+        if (names.length) await new Promise<void>((resolve, reject) => {
+          const tx = db.transaction(names, 'readwrite')
+          tx.oncomplete = () => resolve()
+          tx.onerror = () => reject(tx.error)
+          tx.onabort = () => reject(tx.error || new Error('Could not import the library.'))
+          for (const name of names) for (const record of safe.reader![name]) tx.objectStore(name).put(decode(record))
+        })
+      } finally { db.close() }
+    }
+    await Promise.all([usePomodoro.persist.rehydrate(), useTasks.persist.rehydrate()])
+  } catch (error) {
+    for (const [key, value] of previous) value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value)
+    await Promise.all([usePomodoro.persist.rehydrate(), useTasks.persist.rehydrate()])
+    throw error
+  } finally { setRestoring(false) }
+}
+export function downloadBackup(backup: Backup) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: 'application/json' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `fluentpath-backup-${new Date().toLocaleDateString('en-CA')}.json`
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}

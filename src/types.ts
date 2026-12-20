@@ -1,37 +1,10 @@
 export type Access = 'guest' | 'account'
 
-export type Category =
-  | 'Productivity'
-  | 'Utilities'
-  | 'Finance'
-  | 'Learning'
-  | 'Languages'
-  | 'Health'
-  | 'Social'
-  | 'Legal'
-  | 'Business'
-  | 'Experimental'
+export type Category = 'Languages'
 
 export type MiniAppKind = 'react' | 'html'
 
-export type AppIconName =
-  | 'book-open'
-  | 'headphones'
-  | 'timer'
-  | 'calculator'
-  | 'wallet'
-  | 'heart-pulse'
-  | 'users'
-  | 'flask-conical'
-  | 'notebook-pen'
-  | 'sparkles'
-  | 'qr-code'
-  | 'receipt'
-  | 'banknote'
-  | 'scale'
-  | 'briefcase'
-  | 'file-text'
-
+export type AppIconName = 'book-open' | 'headphones' | 'timer' | 'tasks' | 'translate'
 
 export interface MiniApp {
   id: string

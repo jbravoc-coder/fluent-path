@@ -15,4 +15,4 @@ const generated = await ai.generateReading('topic', 1, 'B1', 'deepseek', 'test-k
 assert.equal(generated.title, 'A title')
 assert.equal(generated.passage, 'First paragraph.\n\nSecond paragraph.')
 await assert.rejects(() => ai.markStress('text', 'groq', '', signal, () => {}), /API key/)
-console.log('Speed Reader: proveedor de IA, marcas y generación verificadas con respuestas simuladas.')
+console.log('AI provider and text generation verified with simulated responses.')

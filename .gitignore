@@ -6,7 +6,6 @@ dist/
 .env
 .env.*
 !.env.example
-# Configuración local de despliegue específica del proyecto original.
+# Local scripts from the earlier workspace are not part of this repository.
 /scripts/deploy.sh
-# Prueba ajena a las aplicaciones de inglés.
 /scripts/test-cartera.mjs
