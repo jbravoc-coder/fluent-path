@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Search, SlidersHorizontal, Sparkles, User, X } from 'lucide-react'
-import { catalog } from '../data/catalog'
+import { catalog, installedApps } from '../data/catalog'
 import { categoryLabels } from '../data/categories'
 import { useLibrary } from '../state/library'
 import { useSession } from '../state/auth'
@@ -74,7 +74,7 @@ export default function Store() {
           <Sparkles size={18} strokeWidth={1.8} aria-hidden="true" style={{ color: 'var(--accent)' }} />
         </h1>
         <p>
-          {catalog.length} apps · {installed.length} on your home screen
+          {catalog.length} apps · {installedApps(installed).length} on your home screen
         </p>
       </div>
 

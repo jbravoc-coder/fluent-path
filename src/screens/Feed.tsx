@@ -8,7 +8,7 @@ import {
   ExternalLink,
   Share2,
 } from 'lucide-react'
-import { appById, catalog } from '../data/catalog'
+import { catalog, installedApps } from '../data/catalog'
 import { useLibrary } from '../state/library'
 import AppIcon from '../components/AppIcon'
 import ShareSheet from '../components/ShareSheet'
@@ -25,7 +25,8 @@ export default function Feed() {
   const [shared, setShared] = useState<string | null>(null)
   const [sheet, setSheet] = useState<{ url: string; title: string } | null>(null)
 
-  const apps = (installed.length ? installed.map(appById).filter((a) => a !== undefined) : catalog).slice(0, 12)
+  const availableInstalled = installedApps(installed)
+  const apps = (availableInstalled.length ? availableInstalled : catalog).slice(0, 12)
 
   const goTo = useCallback(
     (i: number) => {

@@ -94,7 +94,7 @@ export default function Library() {
       <section className="lib-banner">
         <div>
           <h2>Discover something new</h2>
-          <p>There are {Math.max(0, catalog.length - installed.length)} apps not on your home screen yet.</p>
+          <p>There are {Math.max(0, catalog.length - apps.length)} apps not on your home screen yet.</p>
           <Link to="/store" className="btn btn--sm lib-banner-btn">Go to store</Link>
         </div>
         <span className="lib-banner-art" aria-hidden="true">

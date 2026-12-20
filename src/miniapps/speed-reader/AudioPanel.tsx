@@ -72,12 +72,12 @@ export function AudioPanel({ quickRequest, backgroundAligning, onCancelBackgroun
   }
   useEffect(() => { if (quickRequest && quickRequest !== lastQuickRequest.current) { lastQuickRequest.current = quickRequest; void speak(false) } }, [quickRequest])
   const cloud = async () => {
-    cancel(); onCancelBackground(); const run = runId.current, controller = new AbortController(); abort.current = controller; setBusy(true); onStatus('Generando audio en la nube…')
+    cancel(); onCancelBackground(); const run = runId.current, controller = new AbortController(); abort.current = controller; setBusy(true); onStatus('Generating cloud audio…')
     try {
       const blob = await generateGroqAudio(passage, cloudKey, controller.signal)
       if (run !== runId.current || passageRef.current !== passage) return
-      const data = { blob, passage, duration: 0, timings: [] }; onAudio(data); onStatus(`Audio en la nube listo (${Math.round(blob.size / 1024)} KB).`); await doAlignment(data, run)
-    } catch (error) { if (run === runId.current && !(error instanceof DOMException && error.name === 'AbortError')) onStatus(`Error de nube: ${error instanceof Error ? error.message : String(error)}`) }
+      const data = { blob, passage, duration: 0, timings: [] }; onAudio(data); onStatus(`Cloud audio ready (${Math.round(blob.size / 1024)} KB).`); await doAlignment(data, run)
+    } catch (error) { if (run === runId.current && !(error instanceof DOMException && error.name === 'AbortError')) onStatus(`Cloud audio error: ${error instanceof Error ? error.message : String(error)}`) }
     finally { if (run === runId.current) { abort.current = null; setBusy(false) } }
   }
   return <section className="sr-audio-panel" aria-label="Audio">
@@ -86,7 +86,7 @@ export function AudioPanel({ quickRequest, backgroundAligning, onCancelBackgroun
     <p>Kokoro runs on this device after the initial model download. A device with around 4 GB RAM and 1 GB free is a practical starting point; speed varies.</p>{secondsPerWord && passage.trim() && <p>Estimated generation time based on this device: about {Math.max(1, Math.ceil(secondsPerWord * plainPassage(passage).trim().split(/\s+/).length / 60))} min.</p>}
     {settings.voiceEngine !== 'off' && <div className="sr-button-row"><button type="button" disabled={busy} onClick={() => void speak(false)}>{settings.voiceEngine === 'browser' ? 'Speak passage' : 'Generate audio'}</button><button type="button" disabled={busy} onClick={() => void speak(true)}>Preview voice</button></div>}
     <button type="button" onClick={() => { cancel(); onCancelBackground(); audioRef.current?.pause(); onStatus('Audio stopped.') }}>Stop</button>
-    <details><summary>Cloud voice (Groq) · opcional</summary><label>Groq API key<input type="password" autoComplete="off" value={cloudKey} onChange={event => setCloudKey(event.target.value)} /></label><p>Your key and passage are sent to Groq when generating audio. The key is not saved.</p><button type="button" disabled={busy} onClick={() => void cloud()}>Generate cloud audio</button></details>
+    <details><summary>Cloud voice (Groq) · optional</summary><label>Groq API key<input type="password" autoComplete="off" value={cloudKey} onChange={event => setCloudKey(event.target.value)} /></label><p>Your key and passage are sent to Groq when generating audio. The key is not saved.</p><button type="button" disabled={busy} onClick={() => void cloud()}>Generate cloud audio</button></details>
     <label>Use an audio file<input type="file" accept="audio/*" onChange={event => { const file = event.target.files?.[0]; event.target.value = ''; if (file) void loadAudio(file) }} /></label><p>The file is processed on this device. The free English alignment model is downloaded on first use; word timing is approximate.</p>
     {audio && <><button type="button" disabled={busy || backgroundAligning} onClick={() => { cancel(); const run = runId.current; setBusy(true); void doAlignment(audio, run) }}>Align audio</button><button type="button" disabled={busy || backgroundAligning} onClick={() => void onSave().catch(error => onStatus(`Could not save audio: ${error.message}`))}>Save audio and timing with reading</button>{audioUrl && <a href={audioUrl} download="reading-audio">Download audio</a>}</>}
     <p role="status">{alignmentStatus}</p><p role="status">{status}</p>

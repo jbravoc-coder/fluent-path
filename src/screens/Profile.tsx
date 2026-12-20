@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { User } from 'lucide-react'
-import { catalog } from '../data/catalog'
+import { catalog, installedApps } from '../data/catalog'
 import { useAuth, useSession } from '../state/auth'
 import { useLibrary } from '../state/library'
 import Brand from '../components/Brand'
@@ -49,7 +49,7 @@ export default function Profile() {
               <div className="row-label">{'Apps on your home'}</div>
               <div className="row-sub">{`${catalog.length} in the catalog`}</div>
             </div>
-            <span className="row-value">{installed.length}</span>
+            <span className="row-value">{installedApps(installed).length}</span>
           </li>
           <li className="row">
             <div>

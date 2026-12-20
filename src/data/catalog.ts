@@ -165,6 +165,10 @@ export const catalog = allCatalog.filter((app) => ['speed-reader', 'dictation'].
 
 export const appById = (id: string) => catalog.find((a) => a.id === id)
 
+/** Resolve saved app IDs without changing the stored library. */
+export const installedApps = (ids: string[]): MiniApp[] =>
+  ids.map(appById).filter((app): app is MiniApp => app !== undefined)
+
 /** Categorías realmente presentes en el catálogo, en orden de aparición. */
 export const activeCategories = (): Category[] => [
   ...new Set(catalog.map((a) => a.category)),

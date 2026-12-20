@@ -59,20 +59,39 @@ flowchart LR
 ## Project structure
 
 ```text
-src/
-  App.tsx                  Routes and startup
-  screens/                 Application screens and host
-  state/                   Session, language and library state
-  data/                    Catalog and categories
-  miniapps/registry.tsx    React application registry
-  miniapps/speed-reader/   Reader, storage, audio, AI and transfers
-  miniapps/dictation/      Dictation exercise
-  features/backup/         Backup and restore
-public/miniapps/speed-reader/
-  data/                    Catalogs and credits
-  media/                   Audio and covers
-  vendor/alignment/        Alignment worker and dependencies
-scripts/                   Tests and content preparation tools
+fluent-path/
+├── src/                                # React application
+│   ├── App.tsx                         # Routes and startup selection
+│   ├── screens/                        # Home, catalog, library, profile, and host
+│   ├── components/                     # Shared navigation and interface components
+│   ├── state/                          # Session and library state
+│   ├── data/                           # Application catalog and categories
+│   ├── features/backup/                # Profile backup validation and restore
+│   └── miniapps/
+│       ├── registry.tsx                # React application registry
+│       ├── dictation/                  # Listening and transcription exercise
+│       ├── speed-reader/               # Reader interface and services
+│       │   ├── SpeedReader.tsx          # Reader orchestration
+│       │   ├── ReadingLibrary.tsx      # Reading library and editor
+│       │   ├── AudioPanel.tsx          # Audio controls
+│       │   ├── ReadAloud.tsx           # Recording and feedback
+│       │   ├── database.ts             # IndexedDB access
+│       │   ├── reading-service.ts      # Reading and audio persistence
+│       │   ├── timings.ts              # Audio timing and synchronization
+│       │   ├── transfer.ts             # Reading ZIP import and export
+│       │   └── kokoro.worker.js        # Local speech generation worker
+│       ├── calculators/                # Legacy backup compatibility
+│       └── cartera/                    # Legacy backup compatibility
+├── public/miniapps/speed-reader/
+│   ├── data/                           # Reading catalogs and credits
+│   ├── media/                          # Audio and covers
+│   └── vendor/alignment/               # Alignment worker and dependencies
+├── scripts/                            # Tests and content preparation tools
+├── index.html                          # Browser entry point
+├── package.json                        # Scripts and dependencies
+├── vite.config.ts                      # Build and PWA configuration
+├── AGENTS.md                           # Contributor guidance
+└── MIGRATION_PLAN.md                   # Reader migration and verification notes
 ```
 
 ## Data and privacy
