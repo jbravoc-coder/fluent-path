@@ -16,7 +16,7 @@ This repository contains the independent English-learning application. It has it
 - `src/features/backup/` handles export, validation, projection, and restore. Preserve compatibility with older backups.
 - `public/miniapps/speed-reader/` contains catalogs, credits, media, and the alignment runtime. Do not remove resources still used by the PWA or workers.
 - IndexedDB `EnglishLabSpeedReader`, its `readings` and `audio` stores, and the keys `englishLabReaderSettings`, `englishLabSpeedReaderReadings`, `englishLabReadAloudPrefs`, and `englishLabReadAloudHistory` are compatibility contracts. Preserve unknown fields, audio, and timings.
-- Preserve `fluentpath.pomodoro.v1` and `fluentpath.tasks.v1` when changing persistence or backup handling. Do not overwrite unrelated legacy library entries during restore.
+- Preserve `fluentpath.pomodoro.v1` and `fluentpath.tasks.v1` when changing persistence or backup handling, including active sessions, completed-session history, and older records without newer fields. Do not overwrite unrelated legacy library entries during restore.
 
 ## Changes and verification
 

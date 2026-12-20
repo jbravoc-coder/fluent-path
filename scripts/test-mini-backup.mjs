@@ -28,6 +28,12 @@ assert.equal(backup.media, null)
 assert.ok(!(otherKey in backup.local))
 assert.ok(!('mini.auth' in backup.local))
 assert.deepEqual(JSON.parse(backup.local['mini.library']).state.installed, ['speed-reader'])
+const expandedTimer = { phase:'longBreak', focusMinutes:25, breakMinutes:5, longBreakMinutes:15, longBreakInterval:4, remainingMs:900000, deadline:null, completed:4, selectedTaskId:'task-1', sessionStarted:false, sessionTaskId:null, sessionTaskTitle:null, history:[{id:'session-1',taskId:'task-1',taskTitle:'Read a story',completedAt:'2025-01-01T00:00:00Z',durationMinutes:25}], soundEnabled:true, notificationsEnabled:false }
+const expandedTasks = { tasks:[{id:'task-1',text:'Read a story',done:false,createdAt:'2025-01-01T00:00:00Z',estimatedSessions:2}] }
+const expandedBackup = parseBackup(JSON.stringify({ ...backup, local:{...backup.local, 'fluentpath.pomodoro.v1':JSON.stringify({state:expandedTimer,version:0}), 'fluentpath.tasks.v1':JSON.stringify({state:expandedTasks,version:0})} }))
+assert.deepEqual(JSON.parse(expandedBackup.local['fluentpath.pomodoro.v1']).state.history, expandedTimer.history)
+assert.equal(JSON.parse(expandedBackup.local['fluentpath.tasks.v1']).state.tasks[0].estimatedSessions, 2)
+assert.throws(() => parseBackup(JSON.stringify({ ...backup, local:{'fluentpath.pomodoro.v1':JSON.stringify({state:{...expandedTimer,history:[{id:'bad'}]}})} })))
 
 const open = indexedDB.open('EnglishLabSpeedReader', 2)
 open.onupgradeneeded = () => { open.result.createObjectStore('readings', { keyPath: 'id' }); open.result.createObjectStore('audio', { keyPath: 'id' }) }

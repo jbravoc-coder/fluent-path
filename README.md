@@ -23,8 +23,8 @@ npm run preview   # Preview the production build
 
 - **Speed Reader:** read by word, group, or scrolling text; adjust speed, font, and theme; look up words; manage readings; play and synchronize audio; align words with audio; practice reading aloud; and import, export, or back up content.
 - **Dictation:** listen to English sentences, transcribe them, and compare your answers.
-- **Practice Timer:** run focus and break sessions, adjust their lengths, and control the timer while using other activities. The timer continues from its saved deadline when the app is reopened.
-- **Practice Tasks:** create, edit, complete, and delete personal English-learning goals stored on this device.
+- **Practice Timer:** connect a focus session to a task, run short and long breaks, adjust lengths and the long-break interval, and see completed sessions and daily practice minutes. A floating control remains available across activities. Optional sound and browser notifications alert you while the app is open; the timer resumes from its saved deadline when reopened.
+- **Practice Tasks:** create, edit, complete, and delete personal English-learning goals stored on this device. Estimate focus sessions and see how many were completed for each task.
 - **English Translator:** translate short Spanish passages into English using MyMemory. Requests are limited to 500 UTF-8 bytes.
 - **Library and profile:** manage content, preferences, and backups. Account sign-in is optional.
 
@@ -107,7 +107,7 @@ fluent-path/
 
 ## Data and privacy
 
-The reader stores readings and audio in the `EnglishLabSpeedReader` IndexedDB database. Settings, tasks, the practice timer, and supporting metadata use localStorage. Profile backups include readings, audio, preferences, dictation data, tasks, and the timer; they do not include account sessions or API keys. Existing storage names are retained for compatibility.
+The reader stores readings and audio in the `EnglishLabSpeedReader` IndexedDB database. Settings, tasks, the practice timer, and supporting metadata use localStorage. Profile backups include readings, audio, preferences, dictation data, tasks, timer settings, and completed session history; they do not include account sessions or API keys. Existing storage names are retained for compatibility.
 
 Older combined backups can still be imported. FluentPath extracts its own data and ignores unrelated sections; it does not write those sections to the device. When a shared older library already exists locally, entries outside FluentPath are preserved during restore.
 
