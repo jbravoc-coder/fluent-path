@@ -1,6 +1,6 @@
 # FluentPath
 
-FluentPath is an independent web application for practicing English. It includes Speed Reader, Dictation, a shared practice timer, practice tasks, and a translator, along with a reading library and settings with backup and restore. Speed Reader is implemented in React and runs without an iframe. The app can be installed as a progressive web app.
+FluentPath is an independent web application for practicing English. It includes Speed Reader, Dictation, a shared practice timer, practice tasks, a translator, and sentence practice, along with a reading library and settings with backup and restore. Speed Reader is implemented in React and runs without an iframe. The app can be installed as a progressive web app.
 
 ## Getting started
 
@@ -25,6 +25,7 @@ npm run preview   # Preview the production build
 - **Dictation:** listen to English sentences, transcribe them, and compare your answers.
 - **Practice Timer:** connect a focus session to a task, run short and long breaks, adjust lengths and the long-break interval, and see completed sessions and daily practice minutes. A floating control remains available across activities. Optional sound and browser notifications alert you while the app is open; the timer resumes from its saved deadline when reopened.
 - **Practice Tasks:** create, edit, complete, and delete personal English-learning goals stored on this device. Estimate focus sessions and see how many were completed for each task.
+- **Sentence Practice:** write an English sentence with the same meaning as a Spanish prompt, then compare it with examples. Practice runs locally; other correct translations are possible.
 - **English Translator:** translate short Spanish passages into English using MyMemory. Requests are limited to 500 UTF-8 bytes.
 - **Reading library and settings:** manage readings, preferences, and backups. Account sign-in is optional.
 
@@ -59,6 +60,7 @@ flowchart TD
   Registry --> Timer[Practice timer]
   Registry --> Tasks[Practice tasks]
   Registry --> Translator[English translator]
+  Registry --> Sentences[Sentence practice]
   Timer --> State
   Tasks --> State
   Translator --> TranslationService[MyMemory translation service]

@@ -48,6 +48,12 @@ export const catalog: MiniApp[] = [
     description: 'Translate source text into English using an external service and review the result.',
     icon: 'translate', category: 'Languages', access: 'guest', kind: 'react', accent: 'var(--activity-translator)',
     tags: ['translation', 'vocabulary', 'writing'], version: '1.0.0', sizeLabel: 'Built in',
+  },
+  {
+    id: 'sentence-practice', name: 'Sentence Practice', tagline: 'Write Spanish sentences in English',
+    description: 'Read a Spanish sentence, write its meaning in English, and compare with example translations.',
+    icon: 'writing', category: 'Languages', access: 'guest', kind: 'react', accent: 'var(--activity-writing)',
+    tags: ['translation', 'writing', 'sentences', 'practice'], version: '1.0.0', sizeLabel: 'Built in',
   }
 ]
 

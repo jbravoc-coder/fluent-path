@@ -12,7 +12,7 @@ This repository contains the independent English-learning application. It has it
 
 - `src/App.tsx`, `src/screens/`, and `src/miniapps/registry.tsx` provide navigation, hosting, and React modules. Speed Reader mounts directly in React without an iframe.
 - `src/miniapps/speed-reader/` contains the reader, library, editor, settings, dictionary, audio, alignment, read-aloud, AI, and ZIP functionality.
-- `src/miniapps/pomodoro/`, `src/miniapps/tasks/`, and `src/miniapps/translator/` provide the shared timer, local practice tasks, and translation. The timer remains active across routes; translation sends submitted text to an external provider.
+- `src/miniapps/pomodoro/`, `src/miniapps/tasks/`, and `src/miniapps/translator/`, and `src/miniapps/sentence-practice/` provide the shared timer, local practice tasks, and translation, and sentence practice. The timer remains active across routes; translation sends submitted text to an external provider.
 - `src/features/backup/` handles export, validation, projection, and restore. Preserve compatibility with older backups.
 - `public/miniapps/speed-reader/` contains catalogs, credits, media, and the alignment runtime. Do not remove resources still used by the PWA or workers.
 - IndexedDB `EnglishLabSpeedReader`, its `readings` and `audio` stores, and the keys `englishLabReaderSettings`, `englishLabSpeedReaderReadings`, `englishLabReadAloudPrefs`, and `englishLabReadAloudHistory` are compatibility contracts. Preserve unknown fields, audio, and timings.

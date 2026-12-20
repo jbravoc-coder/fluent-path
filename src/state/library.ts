@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-export const PREINSTALLED = ['speed-reader', 'dictation', 'pomodoro', 'tasks', 'translator']
+export const PREINSTALLED = ['speed-reader', 'dictation', 'pomodoro', 'tasks', 'translator', 'sentence-practice']
 
 interface LibraryState {
   installed: string[]

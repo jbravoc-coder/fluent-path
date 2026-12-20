@@ -2,7 +2,7 @@ import type { parseBackup } from './backup'
 
 type Backup = ReturnType<typeof parseBackup>
 const allowed = new Set(['mini.locale','mini.library','mini.wallpaper','el-dictation-history','englishLabReaderSettings','englishLabSpeedReaderReadings','englishLabReadAloudPrefs','englishLabReadAloudHistory','fluentpath.pomodoro.v1','fluentpath.tasks.v1'])
-const appIds = new Set(['speed-reader','dictation','pomodoro','tasks','translator'])
+const appIds = new Set(['speed-reader','dictation','pomodoro','tasks','translator','sentence-practice'])
 /** Extract this application's data from either a legacy Mini backup or its own backup. */
 export function projectBackup(backup: Backup): Backup {
   const local = Object.fromEntries(Object.entries(backup.local).filter(([key]) => allowed.has(key)))

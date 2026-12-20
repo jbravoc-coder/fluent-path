@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test:backup": "node scripts/test-mini-backup.mjs",
-    "test": "npm run test:practice && npm run test:catalog && npm run test:backup && npm run test:auth && npm run test:reader-database && npm run test:reader-timings && npm run test:reader-model && npm run test:reader-service && npm run test:reader-transfer && npm run test:reader-ai && npm run test:read-aloud && npm run test:reader-sources && npm run test:reader-cloud && npm run test:contrast",
+    "test": "npm run test:practice && npm run test:catalog && npm run test:backup && npm run test:auth && npm run test:reader-database && npm run test:reader-timings && npm run test:reader-model && npm run test:reader-service && npm run test:reader-transfer && npm run test:reader-ai && npm run test:read-aloud && npm run test:reader-sources && npm run test:reader-cloud && npm run test:contrast && npm run test:sentences",
     "test:catalog": "node scripts/test-catalog-library.mjs",
     "test:reader-database": "node scripts/test-reader-database.mjs",
     "test:auth": "node scripts/test-mini-auth.mjs",
@@ -21,7 +21,8 @@
     "test:reader-sources": "node scripts/test-reader-sources.mjs",
     "test:reader-cloud": "node scripts/test-reader-cloud.mjs",
     "test:practice": "node scripts/test-practice-tools.mjs",
-    "test:contrast": "node scripts/test-contrast.mjs"
+    "test:contrast": "node scripts/test-contrast.mjs",
+    "test:sentences": "node scripts/test-sentence-practice.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

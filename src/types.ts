@@ -4,7 +4,7 @@ export type Category = 'Languages'
 
 export type MiniAppKind = 'react' | 'html'
 
-export type AppIconName = 'book-open' | 'headphones' | 'timer' | 'tasks' | 'translate'
+export type AppIconName = 'book-open' | 'headphones' | 'timer' | 'tasks' | 'translate' | 'writing'
 
 export interface MiniApp {
   id: string
