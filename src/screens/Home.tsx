@@ -87,7 +87,7 @@ export default function Home() {
       <div className="os-scrim" aria-hidden="true" />
 
       <header className="os-top">
-        <Brand variant="light" />
+        <Brand />
         <div className="os-clock">
           <b>{now.toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' })}</b>
           <span>{now.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
@@ -119,10 +119,10 @@ export default function Home() {
       </section>
 
       {[
-        { title: 'Practice', description: 'Choose how you want to learn.', ids: ['speed-reader', 'dictation', 'sentence-practice'] },
-        { title: 'Tools', description: 'Plan and support your practice.', ids: ['translator', 'tasks'] },
-      ].map(group => <section className="home-group" key={group.title} aria-labelledby={`home-${group.title.toLowerCase()}`}>
-        <div className="home-group-heading"><h2 id={`home-${group.title.toLowerCase()}`}>{group.title}</h2><p>{group.description}</p></div>
+        { title: 'Practice', description: '', ids: ['speed-reader', 'dictation', 'sentence-practice'] },
+        { title: 'Tools', description: '', ids: ['translator', 'tasks'] },
+      ].map(group => <section className={`home-group home-group--${group.title.toLowerCase()}`} key={group.title} aria-labelledby={`home-${group.title.toLowerCase()}`}>
+        <div className="home-group-heading"><h2 id={`home-${group.title.toLowerCase()}`}>{group.title}</h2></div>
         <div className="home-activities">{group.ids.map(id => catalog.find(app => app.id === id)).filter((app): app is NonNullable<typeof app> => Boolean(app)).map(app => <button type="button" key={app.id} className="home-activity" onClick={() => navigate(`/app/${app.id}`)}><span className="home-activity-icon" style={{ '--tile-accent': app.accent } as React.CSSProperties}><AppIcon name={app.icon} size={24} /></span><span><strong>{app.name}</strong><small>{app.tagline}</small></span></button>)}</div>
       </section>)}
       <section className="home-group home-timer"><div><h2>Practice timer</h2><p>Focus, take breaks, and track sessions across activities.</p></div><button type="button" onClick={() => navigate('/app/pomodoro')}>Open timer</button></section>
