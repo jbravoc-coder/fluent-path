@@ -906,3 +906,19 @@ ul { margin: 0; padding: 0; list-style: none; }
 .home-timer button{background:var(--color-palette-162c46);border-color:var(--color-palette-162c46);color:var(--color-white)}
 @media(max-width:600px){.os{padding-top:18px}.os-clock{display:none}.os-greet{padding:24px 0}.home-activities{grid-template-columns:repeat(2,minmax(0,1fr))}.home-activity{min-height:132px;padding:15px}.home-timer{flex-direction:row;align-items:center}}
 @media(max-width:350px){.home-activities{grid-template-columns:1fr}.home-timer{align-items:flex-start;flex-direction:column}}
+
+/* Compact, mobile-first Home layout. */
+.os-scrim{background:color-mix(in srgb,var(--color-white) 97%,transparent)}
+.os-greet{padding:22px 0}
+.os-greet h1{font-size:clamp(26px,5vw,32px)}
+.home-group{margin-bottom:22px}
+.home-group-heading{margin-bottom:10px}
+.home-group h2{font-size:17px}
+.home-activities{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-activity{min-height:112px;gap:10px;padding:14px;border-radius:12px}
+.home-activity-icon{width:36px;height:36px;border-radius:9px}
+.home-activity strong{font-size:14px}
+.home-activity small{font-size:12px;margin-top:3px}
+.home-timer{padding:14px 16px}
+@media(min-width:640px){.home-activities{grid-template-columns:repeat(3,minmax(0,1fr))}.home-activity{min-height:120px}}
+@media(max-width:350px){.home-activities{grid-template-columns:repeat(2,minmax(0,1fr))}.home-activity{padding:12px}.home-timer{align-items:flex-start;flex-direction:column}}
