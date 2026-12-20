@@ -1,5 +1,5 @@
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import Nav from './components/Nav'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import WorkspaceBar from './components/WorkspaceBar'
 import Toast from './components/Toast'
 import Home from './screens/Home'
 import Profile from './screens/Profile'
@@ -9,13 +9,10 @@ import AppHost from './screens/AppHost'
 import AuthCallback from './screens/AuthCallback'
 import { useLibrary } from './state/library'
 import { appById } from './data/catalog'
-import TimerWidget from './miniapps/pomodoro/TimerWidget'
 
 export default function App() {
-  const { pathname } = useLocation()
   const startupApp = useLibrary((s) => s.startupApp)
   const startup = startupApp && appById(startupApp) ? startupApp : null
-  const chrome = ['/', '/home', '/profile', '/settings/services'].includes(pathname)
 
   return (
     <div className="app-frame">
@@ -32,8 +29,7 @@ export default function App() {
         <Route path="/app/:id" element={<AppHost />} />
         <Route path="*" element={<Navigate to="/home" replace />} />
       </Routes>
-      {chrome && <Nav />}
-      <TimerWidget />
+      <WorkspaceBar />
       <Toast />
     </div>
   )
