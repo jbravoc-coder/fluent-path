@@ -40,17 +40,17 @@ export default function Library() {
   return (
     <main className="screen">
       <header className="lib-top">
-        <button className="icon-btn" onClick={() => navigate('/store')} aria-label="Volver a la tienda">
+        <button className="icon-btn" onClick={() => navigate('/store')} aria-label="Back to store">
           <ArrowLeft size={17} strokeWidth={1.9} />
         </button>
-        <h1>Mi biblioteca</h1>
+        <h1>My library</h1>
         <button
           className="icon-btn"
           onClick={() => {
             setSearching((v) => !v)
             if (searching) setQuery('')
           }}
-          aria-label="Buscar en la biblioteca"
+          aria-label="Search library"
         >
           <Search size={17} strokeWidth={1.9} />
         </button>
@@ -63,39 +63,39 @@ export default function Library() {
             className="search-input"
             type="search"
             autoFocus
-            placeholder="Buscar en mi biblioteca"
+            placeholder="Search my library"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            aria-label="Buscar en mi biblioteca"
+            aria-label="Search my library"
           />
           {query && (
-            <button className="search-clear" onClick={() => setQuery('')} aria-label="Borrar búsqueda">
+            <button className="search-clear" onClick={() => setQuery('')} aria-label="Clear search">
               <X size={15} />
             </button>
           )}
         </div>
       )}
 
-      <div className="chips lib-seg" role="group" aria-label="Filtrar biblioteca">
+      <div className="chips lib-seg" role="group" aria-label="Filter library">
         <button className="seg seg--blue" aria-pressed={mode === 'all'} onClick={() => setMode('all')}>
           <span className="seg-ico"><Sparkles size={13} strokeWidth={2.2} /></span>
-          Todas <b>{count('all')}</b>
+          All <b>{count('all')}</b>
         </button>
         <button className="seg seg--orange" aria-pressed={mode === 'free'} onClick={() => setMode('free')}>
           <span className="seg-ico"><BookOpen size={13} strokeWidth={2.2} /></span>
-          Libres <b>{count('free')}</b>
+          Free <b>{count('free')}</b>
         </button>
         <button className="seg seg--purple" aria-pressed={mode === 'account'} onClick={() => setMode('account')}>
           <span className="seg-ico"><BookOpen size={13} strokeWidth={2.2} /></span>
-          Con cuenta <b>{count('account')}</b>
+          Account required <b>{count('account')}</b>
         </button>
       </div>
 
       <section className="lib-banner">
         <div>
-          <h2>Descubre algo nuevo</h2>
-          <p>Hay {Math.max(0, catalog.length - installed.length)} apps que aún no están en tu home.</p>
-          <Link to="/store" className="btn btn--sm lib-banner-btn">Ir a la tienda</Link>
+          <h2>Discover something new</h2>
+          <p>There are {Math.max(0, catalog.length - installed.length)} apps not on your home screen yet.</p>
+          <Link to="/store" className="btn btn--sm lib-banner-btn">Go to store</Link>
         </div>
         <span className="lib-banner-art" aria-hidden="true">
           <Sparkles size={44} strokeWidth={1.3} />
@@ -104,10 +104,10 @@ export default function Library() {
 
       {filtered.length === 0 && (
         <div className="empty">
-          <strong>Nada por aquí</strong>
-          {apps.length === 0 ? 'Instala tu primera app desde la tienda.' : 'Prueba otro filtro o búsqueda.'}
+          <strong>Nothing here yet</strong>
+          {apps.length === 0 ? 'Install your first app from the store.' : 'Try another filter or search.'}
           <div className="cta-row" style={{ justifyContent: 'center', marginTop: 12 }}>
-            <Link to="/store" className="btn btn--sm">Ver tienda</Link>
+            <Link to="/store" className="btn btn--sm">View store</Link>
           </div>
         </div>
       )}
@@ -130,14 +130,14 @@ export default function Library() {
               <strong>{app.name}</strong>
               <span className="lib-tag">{app.tagline}</span>
               <span className="lib-progress"><i style={{ width: `${Math.max(6, pct)}%` }} /></span>
-              <span className="lib-uses">{uses === 0 ? 'Aún no la has abierto' : `${uses} ${uses === 1 ? 'apertura' : 'aperturas'}`}</span>
+              <span className="lib-uses">{uses === 0 ? 'Not opened yet' : `${uses} ${uses === 1 ? 'open' : 'opens'}`}</span>
             </span>
           </button>
         )
       })}
 
       <p className="note" style={{ marginTop: 18 }}>
-        Tu biblioteca vive en este dispositivo. Las aperturas se cuentan solo aquí.
+        Your library is stored on this device. Opens are counted only here.
       </p>
     </main>
   )

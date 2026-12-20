@@ -1,3 +1,3 @@
-# Instrucciones para agentes
+# Contributor guidance
 
-Consulta [AGENTS.md](AGENTS.md), que contiene la guía de arquitectura, datos y validación de este repositorio.
+See [AGENTS.md](AGENTS.md) for the architecture, data compatibility, and verification guidance for this repository.

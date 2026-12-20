@@ -80,10 +80,10 @@ export default function Feed() {
     <main className="screen screen--flush feed-page">
       <header className="feed-head">
         <div>
-          <p className="eyebrow">Descubrir</p>
+          <p className="eyebrow">Discover</p>
           <h1>Feed</h1>
         </div>
-        <span className="feed-hint">Desliza ↑↓</span>
+        <span className="feed-hint">Swipe ↑↓</span>
       </header>
 
       <div className="feed-stage">
@@ -112,12 +112,12 @@ export default function Feed() {
                     <p>{app.tagline}</p>
                     <div className="slide-chips">
                       <span className={`pill pill--${app.access === 'guest' ? 'guest' : 'account'}`}>
-                        {app.access === 'guest' ? 'Libre' : 'Con cuenta'}
+                        {app.access === 'guest' ? 'Free' : 'Account required'}
                       </span>
                       <span className="tag">{app.sizeLabel}</span>
                     </div>
                     <button className="btn btn--primary btn--sm" onClick={() => navigate(`/app/${app.id}`)}>
-                      Abrir
+                      Open
                     </button>
                   </div>
 
@@ -125,20 +125,20 @@ export default function Feed() {
                     <button
                       className="rail-btn"
                       onClick={() => (isInstalled ? uninstall(app.id) : install(app.id))}
-                      aria-label={isInstalled ? 'Quitar del home' : 'Instalar en el home'}
+                      aria-label={isInstalled ? 'Remove from home' : 'Install on home'}
                     >
                       <span className="rail-icon">
                         {isInstalled ? <BookmarkCheck size={22} /> : <Bookmark size={22} />}
                       </span>
-                      <span className="rail-label">{isInstalled ? 'Quitar' : 'Instalar'}</span>
+                      <span className="rail-label">{isInstalled ? 'Remove' : 'Install'}</span>
                     </button>
-                    <button className="rail-btn" onClick={() => share(app.id, app.name)} aria-label="Compartir">
+                    <button className="rail-btn" onClick={() => share(app.id, app.name)} aria-label="Share">
                       <span className="rail-icon"><Share2 size={21} /></span>
-                      <span className="rail-label">{shared === app.id ? 'Copiado' : 'Enviar'}</span>
+                      <span className="rail-label">{shared === app.id ? 'Copied' : 'Share'}</span>
                     </button>
-                    <button className="rail-btn" onClick={() => navigate(`/app/${app.id}`)} aria-label="Abrir">
+                    <button className="rail-btn" onClick={() => navigate(`/app/${app.id}`)} aria-label="Open">
                       <span className="rail-icon"><ExternalLink size={21} /></span>
-                      <span className="rail-label">Abrir</span>
+                      <span className="rail-label">Open</span>
                     </button>
                   </div>
                 </section>
@@ -151,7 +151,7 @@ export default function Feed() {
               className="icon-btn"
               onClick={() => goTo(index - 1)}
               disabled={index === 0}
-              aria-label="Anterior"
+              aria-label="Previous"
             >
               <ChevronUp size={18} />
             </button>
@@ -159,7 +159,7 @@ export default function Feed() {
               className="icon-btn"
               onClick={() => goTo(index + 1)}
               disabled={index >= apps.length - 1}
-              aria-label="Siguiente"
+              aria-label="Next"
             >
               <ChevronDown size={18} />
             </button>

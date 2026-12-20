@@ -10,10 +10,10 @@ export default function Brand({
   variant?: 'dark' | 'light'
 }) {
   return (
-    <Link to={to} className={`brand${variant === 'light' ? ' brand--light' : ''}`} aria-label="English Lab — inicio">
+    <Link to={to} className={`brand${variant === 'light' ? ' brand--light' : ''}`} aria-label="FluentPath — home">
       <img className="brand-logo" src="/icon.svg" alt="" width={32} height={32} />
       <span>
-        <span className="brand-name">English Lab</span>
+        <span className="brand-name">FluentPath</span>
         <span className="brand-sub">{subtitle}</span>
       </span>
     </Link>

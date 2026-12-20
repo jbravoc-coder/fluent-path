@@ -43,14 +43,14 @@ export default function Store() {
 
   const onInstall = (id: string, name: string) => {
     install(id)
-    showToast(`${name} añadida a tu home`)
+    showToast(`${name} added to your home screen`)
   }
   const onUninstall = (id: string, name: string) => {
     uninstall(id)
-    showToast(`${name} quitada de tu home`, 'info')
+    showToast(`${name} removed from your home screen`, 'info')
   }
 
-  const firstName = signedIn ? user!.name.split(' ')[0] : guest ? 'invitado' : ''
+  const firstName = signedIn ? user!.name.split(' ')[0] : guest ? 'guest' : ''
   const initials = user?.name
     .split(' ')
     .map((p) => p[0])
@@ -62,19 +62,19 @@ export default function Store() {
     <main className="screen">
       <header className="topbar">
         <Brand />
-        <Link to="/profile" className="avatar" aria-label="Perfil">
+        <Link to="/profile" className="avatar" aria-label="Profile">
           {initials ?? <User size={18} strokeWidth={1.8} aria-hidden="true" />}
         </Link>
       </header>
 
       <div className="store-head">
-        <p className="eyebrow">Tienda</p>
+        <p className="eyebrow">Store</p>
         <h1>
-          Hola{firstName ? `, ${firstName}` : ''}
+          Hello{firstName ? `, ${firstName}` : ''}
           <Sparkles size={18} strokeWidth={1.8} aria-hidden="true" style={{ color: 'var(--accent)' }} />
         </h1>
         <p>
-          {catalog.length} apps · {installed.length} en tu home
+          {catalog.length} apps · {installed.length} on your home screen
         </p>
       </div>
 
@@ -84,13 +84,13 @@ export default function Store() {
           <input
             className="search-input"
             type="search"
-            placeholder="Buscar apps y herramientas"
+            placeholder="Search apps and tools"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            aria-label="Buscar apps"
+            aria-label="Search apps"
           />
           {query && (
-            <button className="search-clear" onClick={() => setQuery('')} aria-label="Borrar búsqueda">
+            <button className="search-clear" onClick={() => setQuery('')} aria-label="Clear search">
               <X size={15} />
             </button>
           )}
@@ -98,7 +98,7 @@ export default function Store() {
         <button
           className={`filter-btn${mode !== 'all' ? ' on' : ''}`}
           aria-pressed={mode !== 'all'}
-          aria-label="Limpiar filtros"
+          aria-label="Clear filters"
           onClick={() => setMode('all')}
         >
           <SlidersHorizontal size={17} strokeWidth={1.9} />
@@ -110,23 +110,23 @@ export default function Store() {
         <span className="section-count">{results.length}</span>
       </div>
 
-      <div className="chips pills-row" role="group" aria-label="Filtros">
+      <div className="chips pills-row" role="group" aria-label="Filters">
         <button className="pill-filter pf--blue" aria-pressed={mode === 'all'} onClick={() => setMode('all')}>
-          <span className="pf-ico"><Sparkles size={13} strokeWidth={2.2} /></span> Todo
+          <span className="pf-ico"><Sparkles size={13} strokeWidth={2.2} /></span> All
         </button>
         <button className="pill-filter pf--orange" aria-pressed={mode === 'free'} onClick={() => setMode('free')}>
-          <span className="pf-ico"><Sparkles size={13} strokeWidth={2.2} /></span> Libres
+          <span className="pf-ico"><Sparkles size={13} strokeWidth={2.2} /></span> Free
         </button>
         <button className="pill-filter pf--green" aria-pressed={mode === 'installed'} onClick={() => setMode('installed')}>
-          <span className="pf-ico"><Sparkles size={13} strokeWidth={2.2} /></span> Instaladas
+          <span className="pf-ico"><Sparkles size={13} strokeWidth={2.2} /></span> Installed
         </button>
         <button className="pill-filter pf--purple" aria-pressed={mode === 'new'} onClick={() => setMode('new')}>
-          <span className="pf-ico"><Sparkles size={13} strokeWidth={2.2} /></span> Nuevas
+          <span className="pf-ico"><Sparkles size={13} strokeWidth={2.2} /></span> New
         </button>
       </div>
 
       {featured.length > 0 && (
-        <section className="feat-rail" aria-label="Destacadas">
+        <section className="feat-rail" aria-label="Featured">
           {featured.map((app) => {
             const isInstalled = installed.includes(app.id)
             return (
@@ -138,25 +138,25 @@ export default function Store() {
                   <span className="feat-cat">{categoryLabels[app.category]}</span>
                 </div>
                 <h3>{app.name}</h3>
-                <p className="feat-by">por FluentPath</p>
+                <p className="feat-by">by FluentPath</p>
                 <p>{app.tagline}</p>
                 <div className="feat-meta">
-                  <span>{app.access === 'guest' ? 'Libre' : 'Con cuenta'}</span>
+                  <span>{app.access === 'guest' ? 'Free' : 'Account required'}</span>
                   <span>·</span>
                   <span>{app.sizeLabel}</span>
                 </div>
                 <div className="feat-actions">
                   {isInstalled ? (
                     <button className="btn btn--sm feat-btn" onClick={() => navigate(`/app/${app.id}`)}>
-                      Abrir
+                      Open
                     </button>
                   ) : (
                     <button className="btn btn--sm feat-btn" onClick={() => onInstall(app.id, app.name)}>
-                      Instalar
+                      Install
                     </button>
                   )}
                   <button className="feat-link" onClick={() => navigate(`/app/${app.id}`)}>
-                    Probar
+                    Try
                   </button>
                 </div>
               </article>
@@ -167,11 +167,11 @@ export default function Store() {
 
       {results.length === 0 && (
         <div className="empty">
-          <strong>Sin resultados</strong>
-          Prueba otra búsqueda o filtro.
+          <strong>No results</strong>
+          Try another search or filter.
           <div className="cta-row" style={{ justifyContent: 'center', marginTop: 12 }}>
             <button className="btn btn--sm" onClick={() => { setQuery(''); setMode('all') }}>
-              Limpiar filtros
+              Clear filters
             </button>
           </div>
         </div>
@@ -179,7 +179,7 @@ export default function Store() {
 
       {list.length > 0 && (
         <div className="section-head" style={{ marginTop: 22 }}>
-          <h2>{featured.length ? 'Más apps' : 'Resultados'}</h2>
+          <h2>{featured.length ? 'More apps' : 'Results'}</h2>
           <span className="section-count">{list.length}</span>
         </div>
       )}
@@ -198,7 +198,7 @@ export default function Store() {
               <p className="sc-tagline">{app.tagline}</p>
               <div className="sc-meta">
                 <span className={`pill pill--${app.access === 'guest' ? 'guest' : 'account'}`}>
-                  {app.access === 'guest' ? 'Libre' : 'Con cuenta'}
+                  {app.access === 'guest' ? 'Free' : 'Account required'}
                 </span>
                 <span className="tag">{categoryLabels[app.category]}</span>
                 <span className="tag">{app.sizeLabel}</span>
@@ -208,19 +208,19 @@ export default function Store() {
               {isInstalled ? (
                 <>
                   <button className="btn btn--primary btn--sm" onClick={() => navigate(`/app/${app.id}`)}>
-                    Abrir
+                    Open
                   </button>
                   <button className="btn btn--ghost btn--sm" onClick={() => onUninstall(app.id, app.name)}>
-                    Quitar
+                    Remove
                   </button>
                 </>
               ) : (
                 <>
                   <button className="btn btn--primary btn--sm" onClick={() => onInstall(app.id, app.name)}>
-                    Instalar
+                    Install
                   </button>
                   <button className="btn btn--ghost btn--sm" onClick={() => navigate(`/app/${app.id}`)}>
-                    Probar
+                    Try
                   </button>
                 </>
               )}
@@ -230,8 +230,7 @@ export default function Store() {
       })}
 
       <p className="note" style={{ marginTop: 18 }}>
-        Instalar fija la app en tu home. Todas las apps viven en el catálogo y se añaden a tu
-        biblioteca local.
+        Installing adds an app to your home screen and local library.
       </p>
     </main>
   )

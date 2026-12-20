@@ -1,16 +1,16 @@
 import type { Category } from '../types'
 
-/** Etiquetas de categoría del catálogo. Añadir aquí al abrir nuevas verticales. */
+/** Labels for catalog categories. */
 export const categoryLabels: Record<Category, string> = {
-  Productivity: 'Productividad',
-  Utilities: 'Utilidades',
-  Finance: 'Finanzas',
-  Learning: 'Aprendizaje',
-  Languages: 'Idiomas',
-  Health: 'Salud',
+  Productivity: 'Productivity',
+  Utilities: 'Utilities',
+  Finance: 'Finance',
+  Learning: 'Learning',
+  Languages: 'Languages',
+  Health: 'Health',
   Social: 'Social',
   Legal: 'Legal',
-  Business: 'Negocios',
+  Business: 'Business',
   Experimental: 'Experimental',
 }
 

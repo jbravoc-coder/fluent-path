@@ -1,26 +1,26 @@
-# Guía para agentes: English Lab
+# Contributor guidance
 
-Este repositorio contiene únicamente English Lab. Es una aplicación independiente de Mini Productividad: conserva su propio inicio, catálogo, configuración, dependencias y almacenamiento. No introduzcas dependencias de un checkout vecino.
+This repository contains the independent English-learning application. It has its own entry point, catalog, settings, dependencies, and storage. Do not introduce dependencies on a neighboring checkout.
 
-## Antes de cambiar código
+## Before making changes
 
-1. Lee `README.md` y, para Speed Reader, `MIGRATION_PLAN.md`.
-2. Revisa el estado de Git y conserva los cambios y datos existentes.
-3. Usa Node.js 20.19+ o 22.12+, instala con `npm ci` y trabaja desde esta raíz.
+1. Read `README.md` and, for Speed Reader, `MIGRATION_PLAN.md`.
+2. Check Git status and preserve existing changes and user data.
+3. Use Node.js 20.19+ or 22.12+, install with `npm ci`, and work from this root.
 
-## Mapa y contratos
+## Architecture and compatibility
 
-- `src/App.tsx`, `src/screens/` y `src/miniapps/registry.tsx`: navegación, host y módulos React. Speed Reader se monta directamente en React, sin iframe.
-- `src/miniapps/speed-reader/`: vista, biblioteca, editor, ajustes, diccionario, audio, alineación, lectura en voz alta, IA y ZIP.
-- `src/features/backup/`: exportación, validación, proyección y restauración. Mantén la compatibilidad de respaldos antiguos.
-- `public/miniapps/speed-reader/`: catálogos, créditos, medios y runtime de alineación. No retires recursos que todavía utilicen la PWA o los workers.
-- IndexedDB `EnglishLabSpeedReader`, almacenes `readings` y `audio`, y las claves `englishLabReaderSettings`, `englishLabSpeedReaderReadings`, `englishLabReadAloudPrefs` y `englishLabReadAloudHistory` forman parte del contrato de compatibilidad. Preserva campos desconocidos, audios y marcas.
+- `src/App.tsx`, `src/screens/`, and `src/miniapps/registry.tsx` provide navigation, hosting, and React modules. Speed Reader mounts directly in React without an iframe.
+- `src/miniapps/speed-reader/` contains the reader, library, editor, settings, dictionary, audio, alignment, read-aloud, AI, and ZIP functionality.
+- `src/features/backup/` handles export, validation, projection, and restore. Preserve compatibility with older backups.
+- `public/miniapps/speed-reader/` contains catalogs, credits, media, and the alignment runtime. Do not remove resources still used by the PWA or workers.
+- IndexedDB `EnglishLabSpeedReader`, its `readings` and `audio` stores, and the keys `englishLabReaderSettings`, `englishLabSpeedReaderReadings`, `englishLabReadAloudPrefs`, and `englishLabReadAloudHistory` are compatibility contracts. Preserve unknown fields, audio, and timings.
 
-## Cambios y verificación
+## Changes and verification
 
-- No destruyas ni reinicialices datos para resolver una migración. Comprueba fallos de almacenamiento y operaciones de respaldo cuando sean relevantes.
-- Limpia timers, workers, grabaciones, pistas de micrófono y URLs de objetos al cancelar o desmontar componentes.
-- Los servicios externos y la captura de micrófono requieren conexión, permisos o claves del usuario. No guardes ni registres claves de Groq/DeepSeek; conserva las advertencias antes de enviar datos.
-- Ejecuta `npm test` y `npm run build`. Para cambios en la interfaz, verifica además el flujo afectado en un navegador; informa si se usaron simulaciones o faltaron credenciales/dispositivos.
-- English Lab y Mini Productividad deben usar orígenes diferentes para aislar `localStorage`, IndexedDB y service workers. No asumas que rutas diferentes del mismo origen aíslan los datos.
-- No publiques secretos, datos de usuarios ni configuraciones de despliegue específicas. Consulta los créditos y licencias de cada recurso antes de modificarlo o redistribuirlo.
+- Do not destroy or reset data to resolve a migration. Check storage failures and backup operations when relevant.
+- Clean up timers, workers, recordings, microphone tracks, and object URLs when cancelling or unmounting.
+- External services and microphone capture require connectivity, permissions, or user-provided keys. Do not store or log provider keys; preserve warnings before sending data.
+- Run `npm test` and `npm run build`. For interface changes, verify the affected flow in a browser and report simulated services or unavailable credentials and devices.
+- This application and other applications must use different origins to isolate localStorage, IndexedDB, and service workers. Different paths on one origin do not isolate data.
+- Do not publish secrets, user data, or project-specific deployment settings. Check the credits and licenses of each resource before modifying or redistributing it.

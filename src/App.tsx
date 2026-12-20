@@ -1,5 +1,3 @@
-import { useEffect } from 'react'
-import { useLocale } from './state/locale'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Nav from './components/Nav'
 import Toast from './components/Toast'
@@ -16,8 +14,6 @@ import { appById } from './data/catalog'
 
 export default function App() {
   const { pathname } = useLocation()
-  const locale = useLocale((s) => s.locale)
-  useEffect(() => { document.documentElement.lang = locale }, [locale])
   const startupApp = useLibrary((s) => s.startupApp)
   const startup = startupApp && appById(startupApp) ? startupApp : null
   const chrome = ['/', '/home', '/store', '/library', '/feed', '/profile'].includes(pathname)

@@ -52,8 +52,8 @@ export default function Home() {
   const free = apps.filter((a) => a.access === 'guest').length
   const hour = now.getHours()
   const night = hour < 6 || hour >= 19
-  const greeting = hour < 6 ? 'Buenas noches' : hour < 13 ? 'Buenos días' : hour < 20 ? 'Buenas tardes' : 'Buenas noches'
-  const first = signedIn ? user!.name.split(' ')[0] : guest ? 'invitado' : ''
+  const greeting = hour < 6 ? 'Good evening' : hour < 13 ? 'Good morning' : hour < 20 ? 'Good afternoon' : 'Good evening'
+  const first = signedIn ? user!.name.split(' ')[0] : guest ? 'guest' : ''
   const initials = user?.name
     .split(' ')
     .map((p) => p[0])
@@ -93,14 +93,14 @@ export default function Home() {
       <header className="os-top">
         <Brand variant="light" />
         <div className="os-clock">
-          <b>{now.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}</b>
-          <span>{now.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
+          <b>{now.toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' })}</b>
+          <span>{now.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
         </div>
         <div className="os-actions">
-          <button className="os-icon-btn" onClick={() => setSheet(true)} aria-label="Cambiar fondo">
+          <button className="os-icon-btn" onClick={() => setSheet(true)} aria-label="Change background">
             <ImageIcon size={17} strokeWidth={1.8} aria-hidden="true" />
           </button>
-          <Link to="/profile" className="os-avatar" aria-label="Perfil">
+          <Link to="/profile" className="os-avatar" aria-label="Profile">
             {initials ?? (signedIn ? 'M' : <User size={18} strokeWidth={1.8} />)}
           </Link>
         </div>
@@ -115,12 +115,12 @@ export default function Home() {
           </span>
         </h1>
         <p>
-          {apps.length} {apps.length === 1 ? 'app' : 'apps'} en tu home
-          {free > 0 ? ` · ${free} ${free === 1 ? 'libre' : 'libres'}` : ''}
+          {apps.length} {apps.length === 1 ? 'app' : 'apps'} on your home screen
+          {free > 0 ? ` · ${free} ${free === 1 ? 'free' : 'free'}` : ''}
         </p>
         {!signedIn && (
           <p className="os-session">
-            {guest ? 'Invitado' : 'Sin sesión'} · <Link to="/login">{guest ? 'Crear cuenta' : 'Entrar'}</Link>
+            {guest ? 'Guest' : 'Signed out'} · <Link to="/login">{guest ? 'Create account' : 'Sign in'}</Link>
           </p>
         )}
       </section>
@@ -144,26 +144,26 @@ export default function Home() {
           <span className="os-icon os-icon--store" aria-hidden="true">
             <ShoppingBag size={28} strokeWidth={1.7} />
           </span>
-          <span className="os-label">Tienda</span>
+          <span className="os-label">Store</span>
         </Link>
 
         <Link to="/store" className="os-tile">
           <span className="os-icon os-icon--dashed" aria-hidden="true">
             <Plus size={26} strokeWidth={1.7} />
           </span>
-          <span className="os-label">Añadir</span>
+          <span className="os-label">Add</span>
         </Link>
       </div>
 
       {sheet && (
-        <div className="sheet-overlay" role="dialog" aria-modal="true" aria-label="Elegir fondo" onClick={() => setSheet(false)}>
+        <div className="sheet-overlay" role="dialog" aria-modal="true" aria-label="Choose background" onClick={() => setSheet(false)}>
           <div className="wall-modal" onClick={(e) => e.stopPropagation()}>
             <div className="share-head">
               <div>
-                <p className="share-eyebrow">Personalizar</p>
-                <h3>Fondo de Mini</h3>
+                <p className="share-eyebrow">Customize</p>
+                <h3>Background</h3>
               </div>
-              <button className="icon-btn" onClick={() => setSheet(false)} aria-label="Cerrar">
+              <button className="icon-btn" onClick={() => setSheet(false)} aria-label="Close">
                 <X size={17} />
               </button>
             </div>
@@ -174,7 +174,7 @@ export default function Home() {
                   key={key}
                   className="wall-swatch"
                   style={{ background: value }}
-                  aria-label={`Fondo ${key}`}
+                  aria-label={`Background ${{ noche: 'night', dia: 'day', bosque: 'forest', brasa: 'ember', arena: 'sand' }[key] || key}`}
                   aria-pressed={wallpaper.type === 'preset' && wallpaper.value === key}
                   onClick={() => setWallpaper({ type: 'preset', value: key })}
                 />
@@ -183,9 +183,9 @@ export default function Home() {
 
             <div className="row" style={{ marginTop: 14 }}>
               <button className="btn btn--sm" onClick={() => fileRef.current?.click()}>
-                <Upload size={15} strokeWidth={1.8} aria-hidden="true" /> Subir imagen
+                <Upload size={15} strokeWidth={1.8} aria-hidden="true" /> Upload image
               </button>
-              <span className="note">Se guarda en tu dispositivo.</span>
+              <span className="note">Saved on this device.</span>
             </div>
             <input
               ref={fileRef}

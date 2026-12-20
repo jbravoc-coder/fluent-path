@@ -7,7 +7,6 @@ import AppIcon from '../components/AppIcon'
 import ShareSheet from '../components/ShareSheet'
 import { appUrl, shareApp } from '../lib/share'
 import { useLibrary } from '../state/library'
-import { useLocale } from '../state/locale'
 import { useToast } from '../state/toast'
 import { ReactMiniApp } from '../miniapps/registry'
 
@@ -19,7 +18,6 @@ export default function AppHost() {
   const app = appById(id)
   const { signedIn, ready } = useSession()
   const [sheet, setSheet] = useState<{ url: string; title: string } | null>(null)
-  const locale = useLocale((s) => s.locale)
   const startupApp = useLibrary((s) => s.startupApp)
   const setStartupApp = useLibrary((s) => s.setStartupApp)
   const installed = useLibrary((s) => s.installed)
@@ -48,14 +46,14 @@ export default function AppHost() {
     return (
       <div className="apphost">
         <div className="apphost-bar">
-          <button className="icon-btn" onClick={() => navigate('/home')} aria-label="Volver">
+          <button className="icon-btn" onClick={() => navigate('/home')} aria-label="Back">
             <ArrowLeft size={18} strokeWidth={1.8} aria-hidden="true" />
           </button>
-          <strong>App no encontrada</strong>
+          <strong>App not found</strong>
         </div>
         <div className="gate">
-          <p>Esta miniapp no existe en el catálogo.</p>
-          <Link className="btn btn--primary" to="/store">Ir a la tienda</Link>
+          <p>This app is not in the catalog.</p>
+          <Link className="btn btn--primary" to="/store">Go to store</Link>
         </div>
       </div>
     )
@@ -69,7 +67,7 @@ export default function AppHost() {
         className={`apphost-bar${theme ? ' apphost-bar--themed' : ''}${theme?.dark ? ' apphost-bar--dark' : ''}`}
         style={theme ? ({ '--app-bar-bg': theme.color } as CSSProperties) : undefined}
       >
-        <button className="icon-btn" onClick={() => navigate('/home')} aria-label="Volver">
+        <button className="icon-btn" onClick={() => navigate('/home')} aria-label="Back">
           <ArrowLeft size={18} strokeWidth={1.8} aria-hidden="true" />
         </button>
         <span style={{ display: 'inline-flex', color: 'var(--muted)' }}>
@@ -78,24 +76,24 @@ export default function AppHost() {
         <strong style={{ flex: 1 }}>{app.name}</strong>
         <button
           className={`icon-btn startup-toggle${startupApp === app.id ? ' startup-toggle--active' : ''}`}
-          aria-label={startupApp === app.id ? (locale === 'en' ? 'Remove as startup app' : 'Quitar como app de inicio') : (locale === 'en' ? 'Set as startup app' : 'Usar como app de inicio')}
-          title={startupApp === app.id ? (locale === 'en' ? 'Remove as startup app' : 'Quitar como app de inicio') : (locale === 'en' ? 'Set as startup app' : 'Usar como app de inicio')}
+          aria-label={startupApp === app.id ? 'Remove as startup app' : 'Set as startup app'}
+          title={startupApp === app.id ? 'Remove as startup app' : 'Set as startup app'}
           aria-pressed={startupApp === app.id}
           onClick={() => {
             const selected = startupApp === app.id
             setStartupApp(selected ? null : app.id)
-            showToast(selected ? (locale === 'en' ? 'Mini home will open on startup' : 'Mini abrirá en su inicio') : (locale === 'en' ? `${app.name} will open on startup` : `${app.name} se abrirá al iniciar`))
+            showToast(selected ? 'Home will open on startup' : `${app.name} will open on startup`)
           }}
         >
           <House size={17} strokeWidth={1.8} aria-hidden="true" />
         </button>
         <button
           className="icon-btn"
-          aria-label={installed.includes(app.id) ? `Quitar ${app.name} del home` : `Instalar ${app.name}`}
+          aria-label={installed.includes(app.id) ? `Remove ${app.name} from home` : `Install ${app.name}`}
           onClick={() => {
             const on = installed.includes(app.id)
-            if (on) { uninstall(app.id); showToast(`${app.name} quitada de tu home`, 'info') }
-            else { install(app.id); showToast(`${app.name} añadida a tu home`) }
+            if (on) { uninstall(app.id); showToast(`${app.name} removed from your home screen`, 'info') }
+            else { install(app.id); showToast(`${app.name} added to your home screen`) }
           }}
         >
           {installed.includes(app.id)
@@ -104,7 +102,7 @@ export default function AppHost() {
         </button>
         <button
           className="icon-btn"
-          aria-label={`Compartir ${app.name}`}
+          aria-label={`Share ${app.name}`}
           onClick={async () => {
             const url = appUrl(app.id)
             const result = await shareApp(url, app.name)
@@ -113,31 +111,30 @@ export default function AppHost() {
         >
           <Share2 size={17} strokeWidth={1.8} />
         </button>
-        {app.access === 'guest' && <span className="pill pill--guest">Libre</span>}
+        {app.access === 'guest' && <span className="pill pill--guest">Free</span>}
       </div>
 
       <div className="apphost-body">
-        {!ready && app.access === 'account' ? <div className="gate">Comprobando sesión…</div> : blocked ? (
+        {!ready && app.access === 'account' ? <div className="gate">Checking session…</div> : blocked ? (
           <div className="gate">
             <span className="gate-icon" aria-hidden="true">
               <Lock size={40} strokeWidth={1.6} />
             </span>
-            <h2>Necesitas una cuenta</h2>
+            <h2>An account is required</h2>
             <p>
-              <strong>{app.name}</strong> guarda datos asociados a tu cuenta. Inicia sesión para
-              usarla, o continúa explorando el resto de apps libres.
+              <strong>{app.name}</strong> stores data in your account. Sign in to use it, or continue exploring free apps.
             </p>
             <div className="cta-row" style={{ justifyContent: 'center' }}>
               <Link className="btn btn--primary" to={`/login?next=/app/${app.id}`}>
-                Iniciar sesión
+                Sign in
               </Link>
-              <Link className="btn" to="/store">Ver apps libres</Link>
+              <Link className="btn" to="/store">View free apps</Link>
             </div>
           </div>
         ) : app.kind === 'react' ? (
           <ReactMiniApp id={app.id} />
         ) : (
-          <div className="gate"><p>Esta app aún no está disponible.</p></div>
+          <div className="gate"><p>This app is not available yet.</p></div>
         )}
       </div>
 
