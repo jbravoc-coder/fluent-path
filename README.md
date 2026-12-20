@@ -24,7 +24,7 @@ npm run preview   # Preview the production build
 - **Speed Reader:** read by word, group, or scrolling text; adjust speed and reading mode; choose the theme, font, and default text size in Settings; look up words; manage readings; play and synchronize audio; align words with audio; practice reading aloud; and import, export, or back up content.
 - **Dictation:** listen to English sentences, transcribe them, and compare your answers.
 - **Practice Timer:** connect a focus session to a task, run short and long breaks, adjust lengths and the long-break interval, and see completed sessions and daily practice minutes. A floating control remains available across activities. Optional sound and browser notifications alert you while the app is open; the timer resumes from its saved deadline when reopened.
-- **Practice Tasks:** create, edit, complete, and delete personal English-learning goals stored on this device. Estimate focus sessions and see how many were completed for each task.
+- **Practice Tasks:** create, edit, complete, and delete personal English-learning goals stored on this device. Estimate focus sessions and see how many were completed for each task. A weekly overview shows completed focus sessions by day; tasks are not assigned to specific dates.
 - **Sentence Practice:** write an English sentence with the same meaning as a Spanish prompt, then compare it with examples. Practice runs locally; other correct translations are possible.
 - **English Translator:** translate short Spanish passages into English using MyMemory. Requests are limited to 500 UTF-8 bytes.
 - **Reading library and settings:** manage readings, preferences, and backups. Account sign-in is optional.
