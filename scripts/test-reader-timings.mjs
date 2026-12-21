@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { build } from 'esbuild'
+import { readFile } from 'node:fs/promises'
 
 const bundle = await build({ entryPoints: ['src/miniapps/speed-reader/timings.ts'], bundle: true, write: false, platform: 'node', format: 'esm' })
 const { validateWordTimings, activeWordAt } = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`)
@@ -12,4 +13,13 @@ assert.equal(activeWordAt(timings, 0.5), -1)
 assert.equal(activeWordAt(timings, 0.7), 2)
 assert.equal(activeWordAt(timings, 1), -1)
 assert.deepEqual(validateWordTimings(null, 1, 3), [])
+const reading = JSON.parse(await readFile('src/miniapps/speed-reader/default-reading.json', 'utf8'))
+const wordCount = reading.passage.trim().split(/\s+/).length
+const defaultTimings = validateWordTimings(reading.timings, reading.duration, wordCount)
+assert.equal(wordCount, 200)
+assert.equal(defaultTimings.length, wordCount)
+assert.deepEqual(defaultTimings.map(mark => mark.index), Array.from({ length: wordCount }, (_, index) => index))
+const audio = await readFile('public/miniapps/speed-reader/media/default/continuous-learning.wav')
+assert.equal(audio.subarray(0, 4).toString(), 'RIFF')
+assert.equal(audio.subarray(8, 12).toString(), 'WAVE')
 console.log('Audio timing validation and lookup verified.')

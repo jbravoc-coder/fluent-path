@@ -33,9 +33,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['index.html', 'assets/**/*.{js,css}', 'wallpapers/*.svg', 'miniapps/**/*.{html,js,json,pdf}'],
-        // Speed Reader's recordings, covers and alignment runtime (~70 MB) are cached
-        // on first use instead of being downloaded by every Mini install.
+        globPatterns: ['index.html', 'assets/**/*.{js,css}', 'wallpapers/*.svg', 'miniapps/**/*.{html,js,json,pdf}', 'miniapps/speed-reader/media/default/*.wav'],
+        // Other recordings, covers and the alignment runtime are cached on first use.
         globIgnores: ['miniapps/speed-reader/vendor/alignment/**'],
         maximumFileSizeToCacheInBytes: 25 * 1024 * 1024,
         navigateFallbackDenylist: [/^\/miniapps\//],

@@ -23,7 +23,7 @@ export type ReaderSettings = {
 export const DEFAULT_SETTINGS: ReaderSettings = {
   aiProvider: 'groq', speed: '100', group: 'scroll', font: '54', pause: '0.5',
   voiceEngine: 'off', kokoroVoice: 'af_heart', dark: false, theme: 'paper',
-  readingFont: 'serif', matchAudioLength: false,
+  readingFont: 'serif', matchAudioLength: true,
 }
 export const SETTINGS_KEY = 'englishLabReaderSettings'
 export function loadSettings(): ReaderSettings {
