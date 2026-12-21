@@ -32,16 +32,16 @@ for (const theme of THEMES) {
     ['ink', 'panel', 4.5], ['muted', 'panel', 4.5], ['stress', 'panel', 4.5],
     ['ink', 'bg', 4.5], ['muted', 'bg', 4.5], ['ink', 'soft', 4.5],
     ['muted', 'soft', 4.5], ['stress', 'soft', 4.5],
-    ['on-accent', 'accent', 4.5], ['button-line', 'panel', 3], ['accent', 'panel', 3],
+    ['on-accent', 'accent', 4.5], ['button-line', 'panel', 3], ['accent', 'panel', 4.5], ['accent', 'bg', 4.5], ['accent', 'soft', 4.5],
   ]) check(`${theme.id}: ${foreground} on ${background}`, rgb(theme[foreground]), rgb(theme[background]), minimum)
 }
 check('Shared form borders', token('line-strong'), white, 3)
 check('Practice form borders', token('color-practice-border'), white, 3)
 check('Secondary text', token('muted'), white, 4.5)
 check('Guest badge', token('accent-ink'), token('accent-soft'), 4.5)
-// Home text sits on an opaque surface regardless of the selected background.
+// Default token checks; themed surfaces are checked for every palette above.
 const homeBackground = white
 check('Home text on a dark image', rgb('#0b192c'), homeBackground, 4.5)
 check('Home secondary text on a dark image', token('muted'), homeBackground, 4.5)
 check('Home sign-in link on a dark image', token('accent-ink'), homeBackground, 4.5)
-console.log('Color contrast: timer panels, shared controls, and all reader themes verified.')
+console.log('Color contrast: timer panels, shared controls, and all workspace themes verified.')

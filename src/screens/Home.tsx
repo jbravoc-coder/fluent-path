@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Image as ImageIcon, Moon, Sun, Upload, User, X } from 'lucide-react'
 import { catalog } from '../data/catalog'
 import { useSession } from '../state/auth'
 import AppIcon from '../components/AppIcon'
 import Brand from '../components/Brand'
+import { useWorkspace } from '../features/workspace/store'
 
 const PRESETS: Record<string, string> = {
   noche: 'var(--wallpaper-night)',
@@ -30,7 +31,7 @@ function loadWallpaper(): Wallpaper {
 }
 
 export default function Home() {
-  const navigate = useNavigate()
+  const openActivity = useWorkspace(state => state.open)
   const { user, guest, signedIn } = useSession()
   const [wallpaper, setWallpaper] = useState<Wallpaper>(loadWallpaper)
   const [sheet, setSheet] = useState(false)
@@ -142,7 +143,7 @@ export default function Home() {
         { title: 'Tools', description: '', ids: ['translator', 'tasks'] },
       ].map(group => <section className={`home-group home-group--${group.title.toLowerCase()}`} key={group.title} aria-labelledby={`home-${group.title.toLowerCase()}`}>
         <div className="home-group-heading"><h2 id={`home-${group.title.toLowerCase()}`}>{group.title}</h2></div>
-        <div className="home-activities">{group.ids.map(id => catalog.find(app => app.id === id)).filter((app): app is NonNullable<typeof app> => Boolean(app)).map(app => <button type="button" key={app.id} className="home-activity" onClick={() => navigate(`/app/${app.id}`)}><span className="home-activity-icon" style={{ '--tile-accent': app.accent } as React.CSSProperties}><AppIcon name={app.icon} size={24} /></span><span><strong>{app.name}</strong><small>{app.tagline}</small></span></button>)}</div>
+        <div className="home-activities">{group.ids.map(id => catalog.find(app => app.id === id)).filter((app): app is NonNullable<typeof app> => Boolean(app)).map(app => <button type="button" key={app.id} className="home-activity" onClick={() => openActivity(app.id)}><span className="home-activity-icon" style={{ '--tile-accent': app.accent } as React.CSSProperties}><AppIcon name={app.icon} size={24} /></span><span><strong>{app.name}</strong><small>{app.tagline}</small></span></button>)}</div>
       </section>)}
 
       </div>

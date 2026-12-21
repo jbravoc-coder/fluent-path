@@ -49,6 +49,13 @@ export default function SpeedReader() {
   const backgroundAlignment = useRef<{ cancel: () => void; promise: Promise<WordTiming[]> } | null>(null)
   const cancelBackground = useCallback(() => { backgroundAlignment.current?.cancel(); backgroundAlignment.current = null; setBackgroundAligning(false) }, [])
   const loadSequence = useRef(0)
+  useEffect(() => {
+    const refresh = () => setSettings(loadSettings())
+    const onStorage = (event: StorageEvent) => { if (event.key === 'englishLabReaderSettings' || event.key === null) refresh() }
+    window.addEventListener('appearance:changed', refresh)
+    window.addEventListener('storage', onStorage)
+    return () => { window.removeEventListener('appearance:changed', refresh); window.removeEventListener('storage', onStorage) }
+  }, [])
   useEffect(() => { try { saveSettings(settings) } catch { /* Settings remain usable for this session. */ } }, [settings])
   useEffect(() => {
     const theme = THEMES.find(item => item.id === settings.theme) || THEMES[0]

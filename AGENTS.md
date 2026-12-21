@@ -10,9 +10,9 @@ This repository contains the independent English-learning application. It has it
 
 ## Architecture and compatibility
 
-- `src/App.tsx`, `src/screens/`, and `src/miniapps/registry.tsx` provide navigation, hosting, and React modules. Speed Reader mounts directly in React without an iframe.
+- `src/App.tsx`, `src/screens/`, `src/features/workspace/`, and `src/miniapps/registry.tsx` provide navigation, the window manager, and React modules. Activities remain mounted while minimized; closing a window ends its current activity session. Speed Reader mounts directly in React without an iframe.
 - `src/miniapps/speed-reader/` contains the reader, library, editor, settings, dictionary, audio, alignment, read-aloud, AI, and ZIP functionality.
-- `src/miniapps/pomodoro/`, `src/miniapps/tasks/`, `src/miniapps/translator/`, and `src/miniapps/sentence-practice/` provide the shared timer, local practice tasks, translation, and sentence practice. The timer remains active across routes; translation sends submitted text to an external provider.
+- `src/miniapps/pomodoro/`, `src/miniapps/tasks/`, `src/miniapps/translator/`, and `src/miniapps/sentence-practice/` provide the shared timer, local practice tasks, translation, and sentence practice. The timer remains active across routes and windows; translation sends submitted text to an external provider.
 - `src/features/backup/` handles export, validation, projection, and restore. Preserve compatibility with older backups. `src/features/services/` owns integration preferences and memory-only provider keys; never persist or back up keys.
 - `public/miniapps/speed-reader/` contains catalogs, credits, media, and the alignment runtime. Do not remove resources still used by the PWA or workers.
 - IndexedDB `EnglishLabSpeedReader`, its `readings` and `audio` stores, and the keys `englishLabReaderSettings`, `englishLabSpeedReaderReadings`, `englishLabReadAloudPrefs`, and `englishLabReadAloudHistory` are compatibility contracts. Preserve unknown fields, audio, and timings.
@@ -20,6 +20,7 @@ This repository contains the independent English-learning application. It has it
 
 ## Changes and verification
 
+- The saved appearance theme applies to the entire workspace. Keep existing reader appearance settings and backup compatibility when changing shared colors.
 - Do not destroy or reset data to resolve a migration. Check storage failures and backup operations when relevant.
 - Clean up timers, workers, recordings, microphone tracks, and object URLs when cancelling or unmounting.
 - External services and microphone capture require connectivity, permissions, or user-provided keys. Do not store or log provider keys; preserve warnings before sending data.

@@ -21,6 +21,7 @@ npm run preview   # Preview the production build
 
 ## Features
 
+- **Desktop workspace:** open multiple activities as movable, resizable windows; minimize, maximize, and restore them from Activities. The title bar can be moved with arrow keys, and the resize handle also supports arrow keys. On narrow screens, new windows open maximized. Window layout and unsaved exercise drafts last for the current page session; closing a window ends that activity.
 - **Speed Reader:** read by word, group, or scrolling text; adjust speed and reading mode; choose the theme, font, and default text size in Settings; look up words; manage readings; play and synchronize audio; align words with audio; practice reading aloud; and import, export, or back up content.
 - **Dictation:** listen to English sentences, transcribe them, and compare your answers.
 - **Practice Timer:** connect a focus session to a task, run short and long breaks, adjust lengths and the long-break interval, and see completed sessions and daily practice minutes. A floating control remains available across activities. Optional sound and browser notifications alert you while the app is open; the timer resumes from its saved deadline when reopened.
@@ -31,7 +32,7 @@ npm run preview   # Preview the production build
 
 ## Organization and integrations
 
-Home groups the core learning activities under **Practice** and the translator and task list under **Tools**. The practice timer remains available across activities. Settings contains appearance, account, backup and restore, and the **Services & Integrations** screen.
+Home groups the core learning activities under **Practice** and the translator and task list under **Tools**. The practice timer remains available across activities. Settings contains the shared workspace appearance, reading font and size, account, backup and restore, and the **Services & Integrations** screen.
 
 Services & Integrations selects the existing reader AI provider and model, accepts provider keys for the current open app session, and controls Free Dictionary lookups and MyMemory translations. Both external lookups are enabled by default for existing users and can be disabled; disabling one stops its requests. The screen also describes speech, optional online reading sources, and account sign-in. Speech modes and reading sources remain selectable in their activities. The optional Cambridge link opens a separate website.
 
@@ -54,7 +55,7 @@ flowchart TD
 
 ## Visual system
 
-Fixed interface colors, typeface stacks, activity accents, and Home background presets are defined in `src/styles/tokens.css`. The shell maps palette values to roles such as `--surface`, `--ink`, and `--accent`; activity styles consume those tokens or their own named practice and timer roles. This retains the existing visual appearance while giving shared values one source of truth. Hex-named palette tokens preserve less common existing shades and can be given semantic names when their roles are consolidated.
+Base interface colors, typeface stacks, activity accents, and Home background presets are defined in `src/styles/tokens.css`; selectable theme palettes are defined alongside the reader appearance settings. The shell maps palette values to roles such as `--surface`, `--ink`, and `--accent`; activity styles consume those tokens or their own named practice and timer roles. The saved appearance theme supplies workspace surfaces, text, borders, and controls as well as reader colors. The reading font and text size remain reader-specific. Hex-named palette tokens preserve less common existing shades and can be given semantic names when their roles are consolidated.
 
 ```mermaid
 flowchart TD
@@ -64,11 +65,11 @@ flowchart TD
   Tokens --> Defaults[Reader default colors and fonts]
   ReaderSettings[Settings: saved reader appearance] --> Reader[Reader]
   Defaults --> Reader
-  Reader --> Host[Matching reader host bar]
+  Reader --> Workspace[Shared workspace appearance]
   TimerState[Focus / short break / long break] --> Timer
 ```
 
-The timer uses navy and blue cards to distinguish session phases; the same white text is used on each. Their base color contrast ratios are approximately 12.23:1, 8.75:1, and 8.43:1, respectively. Automated checks cover both the solid backgrounds and the translucent timer panel, plus text and control boundaries for every reader theme. Home displays the selected background around an opaque dashboard so its text remains legible. Practice content uses dark text on light cards; the reader separately maintains its selectable light and dark themes and reading fonts. Reader appearance controls are in Settings; theme definitions remain shared with the reader and its host bar. Preferences use the existing reader settings record, and individual readings may retain their own text size. Uploaded Home backgrounds are user data, not fixed palette values. Browser and system fallback fonts may differ by device.
+The timer uses navy and blue cards to distinguish session phases; the same white text is used on each. Their base color contrast ratios are approximately 12.23:1, 8.75:1, and 8.43:1, respectively. Automated checks cover both the solid backgrounds and the translucent timer panel, plus text and control boundaries for every reader theme. Home displays the selected background around an opaque themed dashboard so its text remains legible. Appearance controls are in Settings, and the selected palette applies across the workspace and activities. The reader uses the same palette with its separately selected reading font. Preferences use the existing reader settings record, and individual readings may retain their own text size. Uploaded Home backgrounds are user data, not fixed palette values. Browser and system fallback fonts may differ by device.
 
 ## Architecture
 
@@ -76,8 +77,8 @@ The timer uses navy and blue cards to distinguish session phases; the same white
 flowchart TD
   Browser[Browser / PWA] --> Router[React Router]
   Router --> Screens[Home and settings]
-  Router --> Host[Application host]
-  Host --> Registry[React application registry]
+  Router --> Workspace[Desktop workspace and window manager]
+  Workspace --> Registry[React application registry]
   Registry --> Reader[Speed Reader]
   Registry --> Dictation[Dictation]
   Registry --> Timer[Practice timer]

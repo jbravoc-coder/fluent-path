@@ -945,3 +945,42 @@ ul { margin: 0; padding: 0; list-style: none; }
 .workspace-panel{position:absolute;bottom:calc(var(--nav-h) + var(--safe-b) + 10px);left:50%;transform:translateX(-50%);width:min(360px,calc(100vw - 24px));max-height:min(60vh,460px);overflow:auto;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
 .workspace-panel header{display:flex;justify-content:space-between;align-items:center;gap:12px}.workspace-panel h2{font-size:16px;margin:0}.workspace-panel p{color:var(--muted);margin:12px 0}.workspace-panel a{color:var(--accent-ink);font-weight:700}.workspace-close{display:grid;place-items:center;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:4px}.workspace-timer-readout{font-size:36px;font-variant-numeric:tabular-nums}.workspace-panel .practice-actions button,.workspace-panel form button{border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--accent-ink);padding:8px 12px;font:700 14px var(--font-ui);cursor:pointer}.workspace-panel form{display:flex;gap:8px;margin:16px 0}.workspace-panel form input{min-width:0;flex:1;border:1px solid var(--line-strong);border-radius:8px;padding:8px;font:inherit}.workspace-panel form button:disabled{opacity:.55;cursor:not-allowed}.workspace-panel ul{list-style:none;margin:0 0 14px;padding:0;max-height:180px;overflow:auto}.workspace-panel li{padding:8px 0;border-bottom:1px solid var(--line)}.workspace-panel li label{display:flex;align-items:flex-start;gap:9px;overflow-wrap:anywhere}.workspace-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:480px){.workspace-bar{gap:0;justify-content:space-between}.workspace-bar a,.workspace-bar button{min-width:46px;flex-direction:column;gap:2px;font-size:10px;padding:4px}.workspace-clock{font-size:11px;margin-left:2px}}
+
+.window-layer{position:fixed;inset:0 0 calc(var(--nav-h) + var(--safe-b));z-index:65;pointer-events:none}
+.activity-window{position:absolute;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;pointer-events:auto;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 14px 45px var(--color-palette-0003);transform:translateZ(0)}
+.activity-window-bar{height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 8px 0 14px;background:var(--surface);border-bottom:1px solid var(--line);cursor:move;touch-action:none;user-select:none}
+.activity-window-title{display:flex;align-items:center;gap:8px;min-width:0;color:var(--ink);font-size:13px}.activity-window-title strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.activity-window-actions{display:flex;align-items:center;gap:2px}.activity-window-actions button{display:grid;place-items:center;width:31px;height:31px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--ink);font:18px var(--font-ui);cursor:pointer}.activity-window-actions button:hover,.activity-window-actions button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-ink)}
+.activity-window-body{position:relative;flex:1;min-height:0;overflow:auto;background:var(--bg)}
+.activity-window-resize{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:26px;height:26px;border:0;border-radius:7px 0 0;background:var(--surface);color:var(--muted);cursor:nwse-resize;touch-action:none}
+.activity-window .sr-reader-shell{min-height:100%}.activity-window .sr-reader{min-height:400px}.activity-window .dictionary-drawer{inset:0 0 0 auto;width:min(390px,94%)}
+.workspace-apps{display:grid;gap:3px;margin-top:12px}.workspace-apps button{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:var(--ink);text-align:left;font:600 14px var(--font-ui);cursor:pointer}.workspace-apps button:hover{background:var(--accent-soft)}.workspace-apps button span{flex:1}.workspace-apps button small{color:var(--muted);font-size:11px}
+@media(max-width:480px){.workspace-bar a,.workspace-bar button{min-width:38px}.workspace-bar{padding-left:5px;padding-right:5px}.activity-window{border-radius:0}.activity-window-bar{padding-left:8px;gap:4px}.activity-window-actions button{width:29px}}
+
+/* One appearance applies to the workspace, settings and activity surfaces. */
+.app-frame{background:var(--bg);color:var(--ink)}
+.home-activity,.home-group--practice .home-activity:first-child{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+.home-activity small,.home-group--practice .home-activity:first-child small{color:var(--muted)}
+.home-activity-icon{background:var(--surface);color:var(--accent-ink)}
+.os-avatar,.os-icon-btn{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+.practice-card,.practice-page button,.timer-task-list li{background:var(--surface)}
+.practice-page input,.practice-page textarea,.practice-page select,.workspace-panel input{background:var(--surface);color:var(--ink)}
+.practice-page button[aria-pressed=true],.dictation-play,.dictation-check,.sentence-page .sentence-submit button,.todo-day--today strong,.todo-form button{color:var(--theme-on-accent)}
+.sentence-feedback{background:var(--surface-2)}
+.activity-window .dictation-header h1,.activity-window .sentence-header h1,.activity-window .practice-page>header h1,.activity-window .timer-heading h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.activity-window .dictation-header>p,.activity-window .practice-page>header .practice-kicker,.activity-window .timer-heading .practice-kicker,.activity-window .sr-top>div:first-child{display:none}
+.activity-window .sr-top{justify-content:flex-end}
+.app-frame .card--gradient{background:var(--surface)}
+.app-frame .btn:hover{background:var(--surface-3)}
+.app-frame .btn--primary{background:var(--accent);border-color:var(--accent);color:var(--theme-on-accent)}
+.app-frame .btn--primary:hover{background:var(--accent);filter:brightness(.9)}
+.app-frame .practice-card,.app-frame .practice-page button,.app-frame .timer-task-list li{background:var(--surface)}
+.app-frame .practice-page button[aria-pressed=true]{background:var(--color-practice-control);color:var(--theme-on-accent)}
+.app-frame .dictation-play,.app-frame .dictation-check,.app-frame .sentence-page .sentence-submit button,.app-frame .todo-day--today strong,.app-frame .todo-form button{color:var(--theme-on-accent)}
+.app-frame .sentence-feedback{background:var(--surface-2)}
+.app-frame .timer-page .timer-phases button{background:transparent;color:var(--color-white)}
+.app-frame .timer-page .timer-phases button[aria-pressed=true]{background:var(--color-palette-0002);color:var(--color-white)}
+.app-frame .timer-page .timer-hero .practice-actions button{background:var(--color-white);color:var(--timer-phase)}
+.app-frame .timer-page .timer-hero .practice-actions button+button{background:transparent;color:var(--color-white)}
+.app-frame .topbar-chip{background:var(--surface-2);color:var(--muted)}
+.activity-window .timer-page{min-height:100%}

@@ -14,6 +14,7 @@ export default function Profile() {
   const [readerSettings, setReaderSettings] = useState(loadSettings)
   const [appearanceError, setAppearanceError] = useState('')
   const refreshReaderSettings = () => setReaderSettings(loadSettings())
+  const onRestored = () => { refreshReaderSettings(); window.dispatchEvent(new Event('appearance:changed')) }
   useEffect(() => {
     const onStorage = (event: StorageEvent) => { if (event.key === SETTINGS_KEY || event.key === null) refreshReaderSettings() }
     window.addEventListener('storage', onStorage)
@@ -21,7 +22,7 @@ export default function Profile() {
     return () => { window.removeEventListener('storage', onStorage); window.removeEventListener('focus', refreshReaderSettings) }
   }, [])
   function updateAppearance(patch: Partial<Pick<ReaderSettings, 'theme' | 'dark' | 'readingFont' | 'font'>>) {
-    try { setReaderSettings(saveReaderAppearance(patch)); setAppearanceError('') }
+    try { setReaderSettings(saveReaderAppearance(patch)); window.dispatchEvent(new Event('appearance:changed')); setAppearanceError('') }
     catch { setAppearanceError('Could not save reader appearance. Check your browser storage or restore a backup.') }
   }
   const { user, guest, signedIn } = useSession()
@@ -68,8 +69,8 @@ export default function Profile() {
       </div>
 
       <section className="card reader-appearance" id="reader-appearance" aria-labelledby="reader-appearance-title">
-        <h2 id="reader-appearance-title">Reader appearance</h2>
-        <p className="note">Choose the theme, font, and default text size for Speed Reader. Individual readings may have their own saved size.</p>
+        <h2 id="reader-appearance-title">Appearance</h2>
+        <p className="note">Choose a theme for the whole workspace. Reading font and text size apply to Speed Reader; individual readings may have their own saved size.</p>
         <fieldset className="appearance-themes"><legend>Theme</legend><div className="appearance-theme-grid">{THEMES.map(theme => <button key={theme.id} type="button" className="appearance-theme" aria-pressed={readerSettings.theme === theme.id} onClick={() => updateAppearance({ theme: theme.id, dark: theme.dark })}><span className="appearance-swatch" style={{ color: theme.ink, background: theme.panel, borderColor: theme['button-line'] }}><b style={{ color: theme.stress }}>A</b>a</span>{theme.name}</button>)}</div></fieldset>
         <label className="appearance-field">Reading font<select value={readerSettings.readingFont} onChange={event => updateAppearance({ readingFont: event.target.value })}><option value="serif">Book serif</option><option value="sans">Clean sans</option><option value="rounded">Rounded</option><option value="classic">Classic</option><option value="mono">Typewriter</option></select></label>
         <label className="appearance-field">Text size <span><input type="range" min="28" max="88" step="2" value={readerSettings.font} onChange={event => updateAppearance({ font: event.target.value })} /><output>{readerSettings.font} px</output></span></label>
@@ -78,7 +79,7 @@ export default function Profile() {
 
       <section className="card settings-services"><h2>Services &amp; Integrations</h2><p className="note">Manage AI providers, external lookups, and speech services.</p><Link className="btn" to="/settings/services">Manage services</Link></section>
 
-      <BackupPanel onRestored={refreshReaderSettings} />
+      <BackupPanel onRestored={onRestored} />
 
       <div className="card" style={{ marginTop: 14 }}>
         <div className="cta-row">
