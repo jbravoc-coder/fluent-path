@@ -21,6 +21,7 @@ npm run preview   # Preview the production build
 
 ## Features
 
+- **Backgrounds:** choose an illustrated SVG landscape or reading light, a color background, or your own uploaded image. Background choices are saved on this device and included in backups.
 - **Desktop workspace:** open multiple activities as movable, resizable windows; minimize, maximize, and restore them from Activities. The title bar can be moved with arrow keys, and the resize handle also supports arrow keys. On narrow screens, new windows open maximized. Window layout and unsaved exercise drafts last for the current page session; closing a window ends that activity.
 - **Speed Reader:** read by word, group, or scrolling text; adjust speed and reading mode; choose the theme, font, and default text size in Settings; look up words; manage readings; play and synchronize audio; align words with audio; practice reading aloud; and import, export, or back up content.
 - **Dictation:** listen to English sentences, transcribe them, and compare your answers.

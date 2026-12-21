@@ -7,6 +7,13 @@ import AppIcon from '../components/AppIcon'
 import Brand from '../components/Brand'
 import { useWorkspace } from '../features/workspace/store'
 
+const ILLUSTRATIONS = [
+  { id: 'mountain-morning', name: 'Mountain Morning', image: '/wallpapers/mountain-morning.svg', position: 'right center' },
+  { id: 'sunset-valley', name: 'Sunset Valley', image: '/wallpapers/sunset-valley.svg', position: 'center center' },
+  { id: 'moonlit-hills', name: 'Moonlit Hills', image: '/wallpapers/moonlit-hills.svg', position: 'right center' },
+  { id: 'forest-night', name: 'Forest Night', image: '/wallpapers/forest-night.svg', position: 'right center' },
+  { id: 'reading-light', name: 'Reading Light', image: '/wallpapers/reading-light.svg', position: 'right center' },
+]
 const PRESETS: Record<string, string> = {
   noche: 'var(--wallpaper-night)',
   dia: 'var(--wallpaper-day)',
@@ -14,6 +21,7 @@ const PRESETS: Record<string, string> = {
   brasa: 'var(--wallpaper-ember)',
   arena: 'var(--wallpaper-sand)',
 }
+const PRESET_NAMES: Record<string, string> = { noche: 'Night', dia: 'Day', bosque: 'Forest', brasa: 'Ember', arena: 'Sand' }
 
 interface Wallpaper {
   type: 'preset' | 'image'
@@ -76,9 +84,10 @@ export default function Home() {
     .slice(0, 2)
     .toUpperCase()
 
-  const background =
-    wallpaper.type === 'image'
-      ? `center/cover no-repeat url(${wallpaper.value})`
+  const illustration = wallpaper.type === 'preset' ? ILLUSTRATIONS.find(item => item.id === wallpaper.value) : undefined
+  const background = wallpaper.type === 'image'
+    ? `center/cover no-repeat url(${wallpaper.value})`
+    : illustration ? `${illustration.position}/cover no-repeat url(${illustration.image})`
       : PRESETS[wallpaper.value] ?? PRESETS.noche
 
   function uploadWallpaper(file: File) {
@@ -102,7 +111,7 @@ export default function Home() {
   }
 
   return (
-    <main className="os" style={{ background }}>
+    <main className={`os${illustration ? ' os--illustrated' : ''}`} style={{ background, ...(illustration ? { backgroundPosition: illustration.position } : {}) }}>
       <div className="os-scrim" aria-hidden="true" />
 
       <div className="home-shell">
@@ -161,16 +170,22 @@ export default function Home() {
               </button>
             </div>
 
-            <div className="wall-presets">
+            <p className="wall-section-title">Illustrated backgrounds</p>
+            <div className="wall-presets wall-presets--illustrated">
+              {ILLUSTRATIONS.map(item => (
+                <button key={item.id} type="button" className="wall-choice" aria-label={`Background ${item.name}`} aria-pressed={wallpaper.type === 'preset' && wallpaper.value === item.id} onClick={() => setWallpaper({ type: 'preset', value: item.id })}>
+                  <span className="wall-preview" style={{ backgroundImage: `url(${item.image})`, backgroundPosition: item.position }} aria-hidden="true" />
+                  <span>{item.name}</span>
+                </button>
+              ))}
+            </div>
+            <p className="wall-section-title">Color backgrounds</p>
+            <div className="wall-presets wall-presets--colors">
               {Object.entries(PRESETS).map(([key, value]) => (
-                <button
-                  key={key}
-                  className="wall-swatch"
-                  style={{ background: value }}
-                  aria-label={`Background ${{ noche: 'night', dia: 'day', bosque: 'forest', brasa: 'ember', arena: 'sand' }[key] || key}`}
-                  aria-pressed={wallpaper.type === 'preset' && wallpaper.value === key}
-                  onClick={() => setWallpaper({ type: 'preset', value: key })}
-                />
+                <button key={key} type="button" className="wall-choice" aria-label={`Background ${PRESET_NAMES[key]}`} aria-pressed={wallpaper.type === 'preset' && wallpaper.value === key} onClick={() => setWallpaper({ type: 'preset', value: key })}>
+                  <span className="wall-preview" style={{ background: value }} aria-hidden="true" />
+                  <span>{PRESET_NAMES[key]}</span>
+                </button>
               ))}
             </div>
 

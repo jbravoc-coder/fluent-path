@@ -33,7 +33,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['index.html', 'assets/**/*.{js,css}', 'miniapps/**/*.{html,js,json,pdf}'],
+        globPatterns: ['index.html', 'assets/**/*.{js,css}', 'wallpapers/*.svg', 'miniapps/**/*.{html,js,json,pdf}'],
         // Speed Reader's recordings, covers and alignment runtime (~70 MB) are cached
         // on first use instead of being downloaded by every Mini install.
         globIgnores: ['miniapps/speed-reader/vendor/alignment/**'],
