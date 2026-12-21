@@ -84,8 +84,8 @@ export default function Home() {
   }, [wallpaper])
 
   const hour = now.getHours()
-  const night = hour < 6 || hour >= 19
-  const greeting = hour < 6 ? 'Good evening' : hour < 13 ? 'Good morning' : hour < 20 ? 'Good afternoon' : 'Good evening'
+  const night = hour < 6 || hour >= 18
+  const greeting = hour < 6 ? 'Good evening' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'
   const first = signedIn ? user!.name.split(' ')[0] : guest ? 'guest' : ''
   const initials = user?.name
     .split(' ')
