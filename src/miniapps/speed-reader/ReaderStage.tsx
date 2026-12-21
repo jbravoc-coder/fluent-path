@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { DictionaryDrawer } from './DictionaryDrawer'
 import { groupInterval, tokenize, type ReaderSettings } from './reader-model'
-import { activeWordAt, validateWordTimings } from './timings'
+import { followScrollTop, validateWordTimings, wordAtOrBefore } from './timings'
 
 function marked(text: string): ReactNode[] {
   const nodes: ReactNode[] = []
@@ -86,7 +86,7 @@ export function ReaderStage({ passage, resetToken, settings, audioUrl, audioDura
   const total = Math.ceil(words.length / group)
   const stop = useCallback(() => { setPlaying(false); audioRef.current?.pause() }, [audioRef])
   const start = useCallback(() => { if (finished) { setIndex(0); setProgress(0); setFinished(false) }; if (words.length) setPlaying(true) }, [finished, words.length])
-  const reset = useCallback(() => { stop(); setFinished(false); setIndex(0); setProgress(0); setActiveWord(-1); if (audioRef.current) audioRef.current.currentTime = 0 }, [stop, audioRef])
+  const reset = useCallback(() => { stop(); setFinished(false); setIndex(0); setProgress(0); setActiveWord(-1); if (stageRef.current) stageRef.current.scrollTop = 0; if (audioRef.current) audioRef.current.currentTime = 0 }, [stop, audioRef])
   useEffect(() => { reset() }, [passage, resetToken, settings.group, reset])
   useEffect(() => () => { clearTimeout(selectionTimer.current); audioRef.current?.pause() }, [audioRef])
 
@@ -112,7 +112,7 @@ export function ReaderStage({ passage, resetToken, settings, audioUrl, audioDura
         const current = audioRef.current.currentTime
         const next = Math.min(1, current / duration)
         setProgress(next)
-        setActiveWord(activeWordAt(marks, current))
+        setActiveWord(wordAtOrBefore(marks, current))
         if (audioRef.current.ended || next >= 1) { setFinished(true); setPlaying(false); return }
       } else {
         start += Math.min(.05, delta) / duration
@@ -143,9 +143,14 @@ export function ReaderStage({ passage, resetToken, settings, audioUrl, audioDura
   useEffect(() => {
     const container = stageRef.current, contentElement = passageRef.current
     if (!scroll || !container || !contentElement) return
-    if (followsAudio && marks.length && activeWord >= 0) {
+    if (followsAudio && marks.length) {
+      if (activeWord < 0) return
       const node = contentElement.querySelector<HTMLElement>(`[data-index="${activeWord}"]`)
-      if (node) container.scrollTop = node.offsetTop - container.clientHeight / 2 + node.offsetHeight / 2
+      if (node) {
+        const bounds = container.getBoundingClientRect(), word = node.getBoundingClientRect()
+        const target = followScrollTop(container.scrollTop, container.clientHeight, word.top - bounds.top, word.bottom - bounds.top)
+        if (target !== null) container.scrollTop = target
+      }
     } else {
       container.scrollTop = Math.max(0, contentElement.offsetHeight - container.clientHeight) * progress
     }
@@ -157,7 +162,7 @@ export function ReaderStage({ passage, resetToken, settings, audioUrl, audioDura
     if (!scroll) setIndex(value => Math.max(0, Math.min(total - 1, value + direction)))
     else if (followsAudio && marks.length) {
       const time = Math.max(0, Math.min(duration, progress * duration + direction * 3))
-      setProgress(time / duration); setActiveWord(activeWordAt(marks, time))
+      setProgress(time / duration); setActiveWord(wordAtOrBefore(marks, time))
       if (audioRef.current) audioRef.current.currentTime = time
     } else {
       const container = stageRef.current, text = passageRef.current
@@ -189,7 +194,7 @@ export function ReaderStage({ passage, resetToken, settings, audioUrl, audioDura
   useEffect(() => {
     const player = audioRef.current
     if (!player || !followsAudio || !duration) return
-    const update = () => { if (playing || (player.paused && player.currentTime === 0)) return; setProgress(Math.min(1, player.currentTime / duration)); setActiveWord(activeWordAt(marks, player.currentTime)) }
+    const update = () => { if (playing || (player.paused && player.currentTime === 0)) return; setProgress(Math.min(1, player.currentTime / duration)); setActiveWord(wordAtOrBefore(marks, player.currentTime)) }
     player.addEventListener('timeupdate', update); player.addEventListener('seeked', update)
     return () => { player.removeEventListener('timeupdate', update); player.removeEventListener('seeked', update) }
   }, [audioRef, followsAudio, duration, playing, marks])
