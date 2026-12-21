@@ -25,6 +25,9 @@ state().maximize('tasks'); assert.equal(state().windows.find(w => w.id === 'task
 state().maximize('tasks'); assert.equal(state().windows.find(w => w.id === 'tasks').width, 400)
 window.innerWidth = 390; window.innerHeight = 700; state().fit()
 for (const item of state().windows) assert.ok(item.x >= 0 && item.y >= 0 && item.x + item.width <= 390 && item.y + item.height <= 636)
+globalThis.document = { querySelector: () => ({ clientWidth: 390, clientHeight: 600 }) }
+state().fit()
+for (const item of state().windows) assert.ok(item.y + item.height <= 600, 'windows fit the available workspace below the header')
 state().minimizeAll(); assert.ok(state().windows.every(w => w.minimized))
 state().close('tasks'); assert.equal(state().windows.length, 2)
 console.log('Workspace: open, focus, move, resize, maximize, minimize, restore, and viewport fitting verified.')

@@ -33,7 +33,7 @@ npm run preview   # Preview the production build
 
 ## Organization and integrations
 
-Home groups the core learning activities under **Practice** and the translator and task list under **Tools**. The practice timer remains available across activities. Settings contains the shared workspace appearance, reading font and size, account, backup and restore, and the **Services & Integrations** screen.
+The workspace header stays available across screens with the clock, activities, tasks, timer, and settings. Home groups the core learning activities under **Practice** and the translator and task list under **Tools**. The practice timer remains available across activities. Settings contains the shared workspace appearance, reading font and size, account, backup and restore, and the **Services & Integrations** screen.
 
 Services & Integrations selects the existing reader AI provider and model, accepts provider keys for the current open app session, and controls Free Dictionary lookups and MyMemory translations. Both external lookups are enabled by default for existing users and can be disabled; disabling one stops its requests. The screen also describes speech, optional online reading sources, and account sign-in. Speech modes and reading sources remain selectable in their activities. The optional Cambridge link opens a separate website.
 

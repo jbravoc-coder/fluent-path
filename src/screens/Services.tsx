@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
-import Brand from '../components/Brand'
 import { providerFamily, useServiceKeys, useServices } from '../features/services/store'
 import { loadSettings, saveReaderAppearance, SETTINGS_KEY } from '../miniapps/speed-reader/reader-model'
 import { selectedService } from '../miniapps/speed-reader/ai'
@@ -27,7 +26,7 @@ export default function Services() {
     catch { setError('Could not save the provider. Check browser storage or restore a backup.') }
   }
   return <main className="screen services-screen">
-    <header className="topbar"><Brand /><Link className="btn btn--sm" to="/profile"><ArrowLeft size={16} aria-hidden="true" /> Settings</Link></header>
+    <header className="topbar"><Link className="btn btn--sm" to="/profile"><ArrowLeft size={16} aria-hidden="true" /> Settings</Link></header>
     <div className="services-intro"><h1>Services &amp; Integrations</h1><p>Control the services that support your English practice.</p></div>
     <section className="card service-card"><h2>AI provider</h2><p className="note">Optional for generating readings, stress marks, and feedback. When you use an AI action, its text and your key are sent to the selected provider. Provider charges may apply.</p>
       <label className="service-field">Provider and model<select value={settings.aiProvider} onChange={event => setProvider(event.target.value)}><option value="groq">Groq · GPT-OSS 120B</option><option value="deepseek">DeepSeek Flash</option><option value="deepseek-v4-pro">DeepSeek V4 Pro</option></select></label>

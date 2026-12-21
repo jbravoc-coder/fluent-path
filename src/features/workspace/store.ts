@@ -17,7 +17,10 @@ type WorkspaceState = {
   resize: (id: string, width: number, height: number) => void
   fit: () => void
 }
-const viewport = (): Viewport => ({ width: window.innerWidth, height: Math.max(1, window.innerHeight - 64) })
+const viewport = (): Viewport => {
+  const layer = typeof document === 'undefined' ? null : document.querySelector<HTMLElement>('.window-layer')
+  return { width: layer?.clientWidth || window.innerWidth, height: layer?.clientHeight || Math.max(1, window.innerHeight - 64) }
+}
 const constrain = (bounds: Bounds, area: Viewport): Bounds => {
   const width = Math.min(Math.max(300, bounds.width), area.width)
   const height = Math.min(Math.max(240, bounds.height), area.height)

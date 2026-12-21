@@ -999,3 +999,26 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Decorative vectors sit behind the activity content. */
 .home-activity{position:relative;isolation:isolate;overflow:hidden}
 .home-card-art{position:absolute;z-index:-1;top:0;right:0;width:min(62%,140px);height:62%;color:var(--accent-ink);opacity:.16;pointer-events:none}
+
+/* Persistent system header */
+.app-frame{padding-top:calc(var(--nav-h) + env(safe-area-inset-top, 0px))}
+.workspace{inset:0 0 auto;z-index:70}
+.workspace-bar{height:calc(var(--nav-h) + env(safe-area-inset-top, 0px));padding:env(safe-area-inset-top, 0px) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));justify-content:flex-start;gap:6px;border-top:0;border-bottom:1px solid var(--line)}
+.workspace-bar a,.workspace-bar button{min-width:auto;min-height:40px;flex-direction:row;gap:7px;padding:8px 10px;font-size:13px}
+.workspace-bar .workspace-brand{gap:8px;padding-left:0;padding-right:14px;font-size:14px;white-space:nowrap}
+.workspace-brand img{border-radius:7px;flex:none}.workspace-brand strong{font-size:14px;letter-spacing:-.02em}
+.workspace-current{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;color:var(--muted);padding:0 10px;border-left:1px solid var(--line)}
+.workspace-spacer{flex:1}
+.workspace-clock{display:flex;gap:8px;margin:0 0 0 8px;font-size:12px;white-space:nowrap}
+.workspace-panel{top:calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 8px);bottom:auto}
+.window-layer{inset:calc(var(--nav-h) + env(safe-area-inset-top, 0px)) 0 0}
+.apphost{top:calc(var(--nav-h) + env(safe-area-inset-top, 0px));bottom:0;height:auto}
+.os{min-height:calc(100dvh - var(--nav-h) - env(safe-area-inset-top, 0px));padding-bottom:24px}
+.home-shell .os-greet{padding:0 0 24px}
+.home-greeting-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.home-greeting-header .os-icon-btn{flex:none}
+@media(max-width:700px){.workspace-bar{padding-left:8px;padding-right:8px;gap:2px}.workspace-current,.workspace-date{display:none}.workspace-bar a,.workspace-bar button{min-width:40px;min-height:44px;justify-content:center;padding:7px}.workspace-brand strong{display:none}.workspace-bar .workspace-brand{padding-right:8px}.workspace-bar button:not([aria-label="Practice timer"])>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.workspace-bar a:not(.workspace-brand)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.workspace-clock{margin-left:3px;font-size:11px}.os{padding-bottom:20px}}
+.workspace-panel--apps{left:130px;right:auto;transform:none}
+.workspace-panel--tasks{left:auto;right:270px;transform:none}
+.workspace-panel--timer{left:auto;right:140px;transform:none}
+@media(max-width:700px){.workspace-panel--apps{left:8px;right:auto}.workspace-panel--tasks,.workspace-panel--timer{left:auto;right:8px}}

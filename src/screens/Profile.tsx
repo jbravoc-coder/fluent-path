@@ -4,7 +4,6 @@ import { User } from 'lucide-react'
 import { catalog } from '../data/catalog'
 import { useAuth, useSession } from '../state/auth'
 import { useLibrary } from '../state/library'
-import Brand from '../components/Brand'
 import BackupPanel from '../features/backup/BackupPanel'
 import { THEMES } from '../miniapps/speed-reader/SettingsPanel'
 import { loadSettings, saveReaderAppearance, SETTINGS_KEY, type ReaderSettings } from '../miniapps/speed-reader/reader-model'
@@ -36,11 +35,6 @@ export default function Profile() {
 
   return (
     <main className="screen">
-      <header className="topbar">
-        <Brand />
-        <span className="topbar-chip">{signedIn ? 'Account' : guest ? 'Guest' : 'Signed out'}</span>
-      </header>
-
       <div style={{ padding: '0 0 16px' }}>
         <h1 style={{ fontSize: 30 }}>{'Settings'}</h1>
       </div>

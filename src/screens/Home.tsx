@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Image as ImageIcon, Moon, Sun, Upload, User, X } from 'lucide-react'
+import { Image as ImageIcon, Moon, Sun, Upload, X } from 'lucide-react'
 import { catalog } from '../data/catalog'
 import { useSession } from '../state/auth'
 import AppIcon from '../components/AppIcon'
-import Brand from '../components/Brand'
 import { useWorkspace } from '../features/workspace/store'
 
 const ILLUSTRATIONS = [
@@ -87,12 +86,7 @@ export default function Home() {
   const night = hour < 6 || hour >= 18
   const greeting = hour < 6 ? 'Good evening' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'
   const first = signedIn ? user!.name.split(' ')[0] : guest ? 'guest' : ''
-  const initials = user?.name
-    .split(' ')
-    .map((p) => p[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase()
+
 
   const illustration = wallpaper.type === 'preset' ? ILLUSTRATIONS.find(item => item.id === wallpaper.value) : undefined
   const background = wallpaper.type === 'image'
@@ -125,36 +119,12 @@ export default function Home() {
       <div className="os-scrim" aria-hidden="true" />
 
       <div className="home-shell">
-      <header className="os-top">
-        <Brand />
-        <div className="os-clock">
-          <b>{now.toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' })}</b>
-          <span>{now.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
-        </div>
-        <div className="os-actions">
-          <button className="os-icon-btn" onClick={() => setSheet(true)} aria-label="Change background">
-            <ImageIcon size={17} strokeWidth={1.8} aria-hidden="true" />
-          </button>
-          <Link to="/profile" className="os-avatar" aria-label="Settings">
-            {initials ?? (signedIn ? 'M' : <User size={18} strokeWidth={1.8} />)}
-          </Link>
-        </div>
-      </header>
-
       <section className="os-greet">
-        <h1>
-          {greeting}
-          {first ? `, ${first}` : ''}
-          <span className="os-weather" aria-hidden="true">
-            {night ? <Moon size={18} strokeWidth={1.9} /> : <Sun size={18} strokeWidth={1.9} />}
-          </span>
-        </h1>
-        <p>Choose an activity to practice English.</p>
-        {!signedIn && (
-          <p className="os-session">
-            {guest ? 'Guest' : 'Signed out'} · <Link to="/login">{guest ? 'Create account' : 'Sign in'}</Link>
-          </p>
-        )}
+        <div className="home-greeting-header"><div>
+          <h1>{greeting}{first ? `, ${first}` : ''}<span className="os-weather" aria-hidden="true">{night ? <Moon size={18} strokeWidth={1.9} /> : <Sun size={18} strokeWidth={1.9} />}</span></h1>
+          <p>Choose an activity to practice English.</p>
+          {!signedIn && <p className="os-session">{guest ? 'Guest' : 'Signed out'} · <Link to="/login">{guest ? 'Create account' : 'Sign in'}</Link></p>}
+        </div><button className="os-icon-btn" onClick={() => setSheet(true)} aria-label="Change background" title="Change background"><ImageIcon size={17} strokeWidth={1.8} aria-hidden="true" /></button></div>
       </section>
 
       {[
