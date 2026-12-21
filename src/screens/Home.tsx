@@ -23,6 +23,16 @@ const PRESETS: Record<string, string> = {
 }
 const PRESET_NAMES: Record<string, string> = { noche: 'Night', dia: 'Day', bosque: 'Forest', brasa: 'Ember', arena: 'Sand' }
 
+function HomeCardArt({ activity }: { activity: string }) {
+  return <svg className="home-card-art" viewBox="0 0 140 90" aria-hidden="true" focusable="false">
+    {activity === 'speed-reader' && <><circle cx="112" cy="5" r="56" fill="currentColor" /><circle cx="78" cy="16" r="28" fill="none" stroke="currentColor" strokeWidth="2" /></>}
+    {activity === 'dictation' && <><circle cx="112" cy="12" r="48" fill="currentColor" /><rect x="66" y="9" width="43" height="43" rx="12" fill="none" stroke="currentColor" strokeWidth="2" transform="rotate(18 87 30)" /></>}
+    {activity === 'sentence-practice' && <><rect x="79" y="-27" width="86" height="86" rx="24" fill="currentColor" transform="rotate(22 122 16)" /><circle cx="70" cy="20" r="18" fill="none" stroke="currentColor" strokeWidth="2" /></>}
+    {activity === 'translator' && <><circle cx="126" cy="-2" r="57" fill="currentColor" /><rect x="63" y="4" width="36" height="36" rx="10" fill="none" stroke="currentColor" strokeWidth="2" /></>}
+    {activity === 'tasks' && <><rect x="84" y="-30" width="90" height="90" rx="26" fill="currentColor" transform="rotate(-15 129 15)" /><rect x="59" y="17" width="25" height="25" rx="7" fill="none" stroke="currentColor" strokeWidth="2" /></>}
+  </svg>
+}
+
 interface Wallpaper {
   type: 'preset' | 'image'
   value: string
@@ -152,7 +162,7 @@ export default function Home() {
         { title: 'Tools', description: '', ids: ['translator', 'tasks'] },
       ].map(group => <section className={`home-group home-group--${group.title.toLowerCase()}`} key={group.title} aria-labelledby={`home-${group.title.toLowerCase()}`}>
         <div className="home-group-heading"><h2 id={`home-${group.title.toLowerCase()}`}>{group.title}</h2></div>
-        <div className="home-activities">{group.ids.map(id => catalog.find(app => app.id === id)).filter((app): app is NonNullable<typeof app> => Boolean(app)).map(app => <button type="button" key={app.id} className="home-activity" onClick={() => openActivity(app.id)}><span className="home-activity-icon" style={{ '--tile-accent': app.accent } as React.CSSProperties}><AppIcon name={app.icon} size={24} /></span><span><strong>{app.name}</strong><small>{app.tagline}</small></span></button>)}</div>
+        <div className="home-activities">{group.ids.map(id => catalog.find(app => app.id === id)).filter((app): app is NonNullable<typeof app> => Boolean(app)).map(app => <button type="button" key={app.id} className="home-activity" onClick={() => openActivity(app.id)}><HomeCardArt activity={app.id} /><span className="home-activity-icon" style={{ '--tile-accent': app.accent } as React.CSSProperties}><AppIcon name={app.icon} size={24} /></span><span><strong>{app.name}</strong><small>{app.tagline}</small></span></button>)}</div>
       </section>)}
 
       </div>
