@@ -20,10 +20,11 @@ export function themeStyle(settings: ReaderSettings): CSSProperties {
 export function SettingsPanel({ settings, onChange, audioDuration, wordCount }: { settings: ReaderSettings; onChange: (settings: ReaderSettings) => void; audioDuration: number; wordCount: number }) {
   const matchesAudio = settings.group === 'scroll' && settings.matchAudioLength && audioDuration > 0
   const update = (key: keyof ReaderSettings, value: string) => onChange({ ...settings, [key]: value })
-  return <section className="sr-settings" aria-label="Display settings">
-    <label>Reading speed <input type="range" min="60" max="600" step="10" disabled={matchesAudio} value={settings.speed} onChange={event => update('speed', event.target.value)} /><output>{matchesAudio ? `${Math.round(wordCount * 60 / audioDuration)} WPM · audio` : `${settings.speed} WPM`}</output></label>
-    <label>Reading mode <select value={settings.group} onChange={event => update('group', event.target.value)}><option value="scroll">Scrolling passage</option><option value="1">One word</option>{[2,3,4,5].map(value => <option key={value} value={value}>Groups of {value}</option>)}</select></label>
-    <label hidden={settings.group === 'scroll'}>Punctuation pauses <select value={settings.pause} onChange={event => update('pause', event.target.value)}><option value="0">Off</option><option value="0.5">Gentle</option><option value="1">Long</option></select></label>
-    <p>Theme, reading font, and text size are available in the main Settings screen.</p>
+  return <section className="sr-settings" aria-label="Reading settings">
+    <div className="sr-section-intro"><h3>Reading preferences</h3><p>Adjust how text moves as you read.</p></div>
+    <div className="sr-setting-block"><div className="sr-setting-heading"><label htmlFor="sr-reading-speed">Reading speed</label><output htmlFor="sr-reading-speed">{matchesAudio ? `${Math.round(wordCount * 60 / audioDuration)} WPM` : `${settings.speed} WPM`}</output></div><input id="sr-reading-speed" type="range" min="60" max="600" step="10" disabled={matchesAudio} aria-describedby={matchesAudio ? 'sr-speed-audio-note' : undefined} value={settings.speed} onChange={event => update('speed', event.target.value)} /><div className="sr-range-ends" aria-hidden="true"><span>60</span><span>600 WPM</span></div>{matchesAudio && <p id="sr-speed-audio-note">Speed is set by the audio while Match audio is on.</p>}</div>
+    <div className="sr-setting-block"><label htmlFor="sr-reading-mode">Reading mode</label><select id="sr-reading-mode" value={settings.group} onChange={event => update('group', event.target.value)}><option value="scroll">Scrolling passage</option><option value="1">One word</option>{[2,3,4,5].map(value => <option key={value} value={value}>Groups of {value}</option>)}</select><p>Choose a continuous passage or focus on a few words at a time.</p></div>
+    {settings.group !== 'scroll' && <div className="sr-setting-block"><label htmlFor="sr-reading-pause">Punctuation pauses</label><select id="sr-reading-pause" value={settings.pause} onChange={event => update('pause', event.target.value)}><option value="0">Off</option><option value="0.5">Gentle</option><option value="1">Long</option></select></div>}
+    <p className="sr-settings-note">Theme, reading font, and text size are available in the main Settings screen.</p>
   </section>
 }
