@@ -7,18 +7,19 @@ import { SettingsPanel, themeStyle, THEMES } from './SettingsPanel'
 import { AudioPanel, type AudioData } from './AudioPanel'
 import { alignAudio, generateKokoro } from './audio'
 import { getReadingAudio, saveReading, upsertReadingBackup } from './library'
-import { sameSpokenText, loadSettings, saveSettings, settingsForReading, tokenize, type ReaderSettings } from './reader-model'
+import { sameSpokenText, loadSettings, saveReaderAppearance, saveSettings, settingsForReading, tokenize, type ReaderSettings } from './reader-model'
 import { markStress, selectedService } from './ai'
 import { providerFamily, useServiceKeys } from '../../features/services/store'
 import { buildArchive, downloadArchive, importArchive, shareArchive } from './transfer'
 import { validateWordTimings, type WordTiming } from './timings'
-import { bundledTimings, persistMatchingTimings, saveDraft, type ReadingRecord } from './reading-service'
+import { bundledTimings, getAvailableReading, persistMatchingTimings, saveDraft, type ReadingRecord } from './reading-service'
 import type { FoundReading } from './sources'
 import './reader.css'
 
 type Panel = 'readings' | 'display' | 'audio'
 export default function SpeedReader() {
   const [settings, setSettings] = useState<ReaderSettings>(loadSettings)
+  const startupReadingId = useRef(settings.defaultReadingId)
   const [passage, setPassage] = useState(SAMPLE)
   const [passageRevision, setPassageRevision] = useState(0)
   const [current, setCurrent] = useState<ReadingRecord | undefined>()
@@ -114,6 +115,17 @@ export default function SpeedReader() {
       }
     }
   }, [cancelBackground])
+  useEffect(() => {
+    const id = startupReadingId.current
+    if (!id) return
+    let active = true
+    const sequence = loadSequence.current
+    void getAvailableReading(id).then(item => {
+      if (!active || !item || sequence !== loadSequence.current) return
+      setCurrent(item); setPassage(item.passage); setPassageRevision(value => value + 1); void loadAudio(item)
+    }).catch(() => { /* The sample remains available if the saved reading cannot be opened. */ })
+    return () => { active = false }
+  }, [loadAudio])
   const openReading = useCallback((item: ReadingRecord) => {
     setCurrent(item); setPassage(item.passage); setPassageRevision(value => value + 1); setSettings(currentSettings => settingsForReading(currentSettings, item.settings)); setOpen(false); void loadAudio(item)
   }, [loadAudio])
@@ -204,7 +216,7 @@ export default function SpeedReader() {
         if (next < 0) return
         event.preventDefault(); setPanel(tabs[next]); document.getElementById(`sr-tab-${tabs[next]}`)?.focus()
       }}>{(['readings', 'display', 'audio'] as const).map(name => { const Icon = name === 'readings' ? BookOpen : name === 'display' ? SlidersHorizontal : Headphones; return <button key={name} id={`sr-tab-${name}`} type="button" role="tab" aria-selected={panel === name} aria-controls={`sr-panel-${name}`} tabIndex={panel === name ? 0 : -1} onClick={() => setPanel(name)}><Icon size={16} aria-hidden="true" /><span>{name === 'readings' ? 'Readings' : name === 'display' ? 'Reading' : 'Audio'}</span></button> })}</nav>
-      <div id="sr-panel-readings" role="tabpanel" aria-labelledby="sr-tab-readings" tabIndex={0} hidden={panel !== 'readings'}><ReadingLibrary key={libraryRevision} saveRef={librarySave} editingRef={libraryEditing} onSavedWithoutClosing={item => { setCurrent(item); setPassage(item.passage) }} settings={settings} apiKey={apiKey} onEditStart={editStart} onCuratedAudio={curatedAudio} onCancelPrepare={() => { stressController.current?.abort(); preparation.current?.cancel(); cancelBackground() }} onPrepareSave={prepareSave} onRead={openReading} onSample={text => { setCurrent(undefined); setPassage(text); setPassageRevision(value => value + 1); void loadAudio(); setOpen(false) }} onImport={() => importRef.current?.click()} onExport={id => void exportReadings(id)} onShare={id => void exportReadings(id, true)} onEditTools={tools} /><p role="status">{transferStatus}</p><input ref={importRef} type="file" hidden accept=".zip,application/zip" onChange={event => { const file = event.target.files?.[0]; event.target.value = ''; if (!file) return; setTransferStatus('Importing…'); void importArchive(file).then(result => { setTransferStatus(`Imported ${result.ids.length} reading(s).${result.missing ? ' Some do not include audio or stress marks.' : ''}`); setLibraryRevision(value => value + 1) }).catch(error => setTransferStatus(`Could not import: ${error.message}`)) }} /></div>
+      <div id="sr-panel-readings" role="tabpanel" aria-labelledby="sr-tab-readings" tabIndex={0} hidden={panel !== 'readings'}><ReadingLibrary key={libraryRevision} defaultReadingId={settings.defaultReadingId} onSetDefault={id => { try { saveReaderAppearance({ defaultReadingId: id }); setSettings(value => ({ ...value, defaultReadingId: id })); setTransferStatus(id ? 'Default reading saved.' : 'Sample restored as default.') } catch { setTransferStatus('Could not save the default reading. Check browser storage.') } }} saveRef={librarySave} editingRef={libraryEditing} onSavedWithoutClosing={item => { setCurrent(item); setPassage(item.passage) }} settings={settings} apiKey={apiKey} onEditStart={editStart} onCuratedAudio={curatedAudio} onCancelPrepare={() => { stressController.current?.abort(); preparation.current?.cancel(); cancelBackground() }} onPrepareSave={prepareSave} onRead={openReading} onSample={text => { setCurrent(undefined); setPassage(text); setPassageRevision(value => value + 1); void loadAudio(); setOpen(false) }} onImport={() => importRef.current?.click()} onExport={id => void exportReadings(id)} onShare={id => void exportReadings(id, true)} onEditTools={tools} /><p role="status">{transferStatus}</p><input ref={importRef} type="file" hidden accept=".zip,application/zip" onChange={event => { const file = event.target.files?.[0]; event.target.value = ''; if (!file) return; setTransferStatus('Importing…'); void importArchive(file).then(result => { setTransferStatus(`Imported ${result.ids.length} reading(s).${result.missing ? ' Some do not include audio or stress marks.' : ''}`); setLibraryRevision(value => value + 1) }).catch(error => setTransferStatus(`Could not import: ${error.message}`)) }} /></div>
       <div id="sr-panel-display" role="tabpanel" aria-labelledby="sr-tab-display" tabIndex={0} hidden={panel !== 'display'}><SettingsPanel settings={settings} onChange={setSettings} audioDuration={audio?.duration || 0} wordCount={tokenize(passage).length} /></div>
       <div id="sr-panel-audio" role="tabpanel" aria-labelledby="sr-tab-audio" tabIndex={0} hidden={panel !== 'audio'}><AudioPanel quickRequest={quickRequest} backgroundAligning={backgroundAligning} onCancelBackground={cancelBackground} passage={passage} settings={settings} onSettings={setSettings} audio={audio} audioUrl={audioUrl} audioRef={audioRef} onAudio={next => setAudio(previous => next && previous?.blob === next.blob && !next.duration ? { ...next, duration: previous.duration } : next)} onSave={saveAudio} onAligned={async aligned => { if (current) await persistMatchingTimings(current.id, aligned.passage, aligned.blob, aligned.timings) }} status={status} onStatus={setStatus} /><audio ref={audioRef} controls preload="metadata" hidden={!audioUrl} src={audioUrl || undefined} onLoadedMetadata={event => { const duration = event.currentTarget.duration; if (Number.isFinite(duration) && duration > 0) setAudio(value => value && value.blob === audio?.blob ? { ...value, duration, timings: validateWordTimings(value.timings, duration, tokenize(value.passage).length) } : value) }} /></div>
     </dialog>
